@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه هوشمند مهندسی و فروش بلبرینگ | WAYTOP & HRB</title>
+  <!-- فونت استاندارد فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#1e3a8a'
+            },
+            amberbrand: {
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      overflow-x: hidden;
+    }
+    /* اسکرول‌بار سفارشی مهندسی */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- هدر اصلی -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- لوگو و عنوان -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+          <!-- آیکون SVG بلبرینگ -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="12" cy="5.5" r="1.2" fill="currentColor" />
+            <circle cx="12" cy="18.5" r="1.2" fill="currentColor" />
+            <circle cx="5.5" cy="12" r="1.2" fill="currentColor" />
+            <circle cx="18.5" cy="12" r="1.2" fill="currentColor" />
+            <circle cx="7.4" cy="7.4" r="1.2" fill="currentColor" />
+            <circle cx="16.6" cy="16.6" r="1.2" fill="currentColor" />
+            <circle cx="16.6" cy="7.4" r="1.2" fill="currentColor" />
+            <circle cx="7.4" cy="16.6" r="1.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+              سامانه جامع مهندسی و فروش بلبرینگ
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">
+              WAYTOP / HRB
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            مرجع دوطرفه کد فنی، استاندارد SKF/ISO و موارد مصرفی صنعتی و ماشین سنگین
+          </p>
+        </div>
+      </div>
+
+      <!-- دکمه‌های ابزار و تغییر تم -->
+      <div class="flex items-center gap-2">
+        <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>افزودن آیتم / ابزار ابعاد</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button" aria-label="تغییر حالت روشن و تاریک" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- بخش جستجوی هوشمند Omnibox -->
+  <section class="bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200 dark:border-slate-800/80 pt-6 pb-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- باکس جستجو -->
+      <div class="max-w-4xl mx-auto">
+        <div class="relative group">
+          <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </div>
+          <input
+            id="omniboxInput"
+            type="text"
+            autocomplete="off"
+            placeholder="جستجوی کد (مثلاً 32219، 6204-2RS، 22215 K/CC/W33)، ابعاد (20x47x14 یا d=95) یا مصرف (چرخ عقب مایلر، دینام ده تن)..."
+            class="w-full pr-12 pl-24 py-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500 text-sm sm:text-base font-medium shadow-lg shadow-slate-200/50 dark:shadow-none outline-none transition placeholder:text-slate-400 dark:placeholder:text-slate-500"
+          />
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center gap-1.5">
+            <button id="clearSearchBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+              پاک کردن
+            </button>
+          </div>
+        </div>
+
+        <!-- تجزیه‌گر زنده پسوندها (Suffix Decoder Banner) -->
+        <div id="suffixDecoderBox" class="hidden mt-3 p-3.5 rounded-2xl bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70">
+          <div class="flex items-center gap-2 text-xs font-bold text-blue-800 dark:text-blue-300 mb-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>رمزگشایی خودکار پسوندها و مشخصات کد وارد شده:</span>
+          </div>
+          <div id="suffixChipsContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- تگ‌های پیشنهاد جستجوی سریع -->
+        <div class="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 dark:text-slate-400 font-semibold">تست سریع:</span>
+          <button type="button" data-quick="32219" class="quick-tag px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-mono font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">32219</button>
+          <button type="button" data-quick="6204-2RS TN C3" class="quick-tag px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-mono font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">6204-2RS TN C3</button>
+          <button type="button" data-quick="22215 K/CC/W33" class="quick-tag px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-mono font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">22215 K/CC/W33</button>
+          <button type="button" data-quick="چرخ عقب ده تن" class="quick-tag px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 hover:border-amber-500 font-semibold text-amber-800 dark:text-amber-300 transition cursor-pointer">چرخ عقب ده تن</button>
+          <button type="button" data-quick="دینام ده تن" class="quick-tag px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 hover:border-amber-500 font-semibold text-amber-800 dark:text-amber-300 transition cursor-pointer">دینام ده تن</button>
+          <button type="button" data-quick="UCP208" class="quick-tag px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-mono font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">UCP208</button>
+          <button type="button" data-quick="20x47x14" class="quick-tag px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:border-emerald-500 font-mono font-semibold text-emerald-800 dark:text-emerald-300 transition cursor-pointer">20x47x14</button>
+        </div>
+      </div>
+
+      <!-- نوار فیلترهای سریع دسته‌بندی -->
+      <div class="mt-6 space-y-2.5">
+        <!-- ردیف ۱: دسته‌بندی‌های کلان و صنعتی -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">بخش صنعتی:</span>
+          <button type="button" data-filter="ALL" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-blue-600 text-white shadow-sm">همه موارد</button>
+          <button type="button" data-filter="INDUSTRIAL" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400">کل صنعتی</button>
+          <button type="button" data-filter="6000" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400">سری ۶۰۰۰</button>
+          <button type="button" data-filter="22000" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400">سری ۲۲۰۰۰</button>
+          <button type="button" data-filter="7000" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400">سری ۷۰۰۰</button>
+          <button type="button" data-filter="HOUSING" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400">یاتاقان‌ها</button>
+          <button type="button" data-filter="LINEAR" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400">ریلی و واگن</button>
+        </div>
+
+        <!-- ردیف ۲: دسته‌بندی‌های ماشین سنگین -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-400 ml-1">ماشین سنگین:</span>
+          <button type="button" data-filter="TRUCK_ALL" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">کل ماشین سنگین</button>
+          <button type="button" data-filter="MAYLER" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">مایلر و ده‌تن</button>
+          <button type="button" data-filter="KHAVAR" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">خاور</button>
+          <button type="button" data-filter="VOLVO" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">ولوو / اکسور / ماک</button>
+          <button type="button" data-filter="DAF" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">داف (DAF)</button>
+          <button type="button" data-filter="HOWO" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">هوو / دانگ‌فنگ / البرز / فاو / فوتون</button>
+          <button type="button" data-filter="BUS" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">اتوبوس و مینی‌بوس</button>
+          <button type="button" data-filter="KAVIAN" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">کاویان / الوند / بادسان</button>
+          <button type="button" data-filter="ISUZU" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">ایسوزو / هیوندا</button>
+          <button type="button" data-filter="NISSAN" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400">نیسان / مزدا</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نوار وضعیت نتایج -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold text-slate-700 dark:text-slate-200">نتایج یافت‌شده:</span>
+        <span id="resultsCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-600 text-white">0</span>
+        <span id="activeQueryLabel" class="text-xs text-slate-500 dark:text-slate-400"></span>
+      </div>
+      <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>کلیه بلبرینگ‌های WAYTOP دارای ۱ سال ضمانت معتبر شرکتی می‌باشند</span>
+      </div>
+    </div>
+
+    <!-- شبکه کارت‌های نتایج -->
+    <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- کارت‌ها به صورت پویا توسط JS ساخته می‌شوند -->
+    </div>
+
+    <!-- حالت عدم وجود نتیجه -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">موردی با این مشخصات یافت نشد</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-4">
+        می‌توانید کد را بدون پسوند (مثلاً 6204 به جای 6204-2RS)، ابعاد را به صورت 20x47x14 یا نام قطعه/خودرو را جستجو کنید.
+      </p>
+      <button id="resetAllBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition cursor-pointer">
+        نمایش همه آیتم‌ها
+      </button>
+    </div>
+  </main>
+
+  <!-- فوتر اطلاعات دفتر فروش -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-bold text-slate-700 dark:text-slate-200">WAYTOP & HRB BEARINGS</span> — دفتر فروش تهران: <span class="font-mono font-bold text-slate-700 dark:text-slate-200 ltr-num">021-33930116</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span>ضمانت ۱ ساله تعویض در صورت خرابی (نمایندگان مورد تایید)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- مودال جزئیات مهندسی و فروش (Detail Modal) -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <!-- هدر مودال -->
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalSeriesBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300"></span>
+            <span id="modalTypeLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <h2 id="modalCodeTitle" class="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 ltr-num text-right"></h2>
+        </div>
+        <button id="closeDetailModalBtn" type="button" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- محتوای مودال -->
+      <div class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-6">
+        <!-- ردیف بالا: شماتیک SVG و جدول مشخصات علمی -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- باکس نقشه فنی SVG -->
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-600 dark:text-slate-300">شماتیک ابعادی مقطع (ISO)</span>
+              <span class="text-[11px] font-mono text-slate-400">واحد: میلی‌متر (mm)</span>
+            </div>
+            <div id="svgSchematicContainer" class="w-full h-48 flex items-center justify-center">
+              <!-- رسم پویای SVG -->
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-center">
+              <div class="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">قطر داخلی (d)</div>
+                <div id="dimDInner" class="text-sm font-black font-mono text-blue-600 dark:text-blue-400"></div>
+              </div>
+              <div class="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">قطر خارجی (D)</div>
+                <div id="dimDOuter" class="text-sm font-black font-mono text-indigo-600 dark:text-indigo-400"></div>
+              </div>
+              <div class="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <div class="text-[10px] text-slate-400 font-semibold">عرض (B / T)</div>
+                <div id="dimWidth" class="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول مشخصات علمی و استاندارد -->
+          <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-xs text-slate-700 dark:text-slate-200">
+              مشخصات فنی، مهندسی و کراس‌رفرنس جهانی
+            </div>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+              <div class="px-4 py-2.5 flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400">ابعاد استاندارد (d × D × B):</span>
+                <span id="specDimsFull" class="font-mono font-bold text-slate-900 dark:text-white ltr-num"></span>
+              </div>
+              <div class="px-4 py-2.5 flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400">ظرفیت بار دینامیکی (C):</span>
+                <span id="specDynamicLoad" class="font-mono font-bold text-slate-900 dark:text-white ltr-num"></span>
+              </div>
+              <div class="px-4 py-2.5 flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400">ظرفیت بار استاتیکی (C0):</span>
+                <span id="specStaticLoad" class="font-mono font-bold text-slate-900 dark:text-white ltr-num"></span>
+              </div>
+              <div class="px-4 py-2.5 flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400">حداکثر سرعت مجاز (Reference Speed):</span>
+                <span id="specMaxRpm" class="font-mono font-bold text-slate-900 dark:text-white ltr-num"></span>
+              </div>
+              <div class="px-4 py-2.5 flex justify-between items-center">
+                <span class="text-slate-500 dark:text-slate-400">آب‌بند / قفسه / لقی:</span>
+                <span id="specSealCage" class="font-semibold text-slate-800 dark:text-slate-200"></span>
+              </div>
+              <div class="px-4 py-2.5 flex justify-between items-center gap-2">
+                <span class="text-slate-500 dark:text-slate-400 shrink-0">معادل برندهای مرجع:</span>
+                <span id="specEquivalents" class="font-mono font-bold text-blue-600 dark:text-blue-400 text-left ltr-num"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بخش رمزگشایی پسوندهای اختصاصی این آیتم -->
+        <div id="modalSuffixSection" class="hidden bg-blue-50/70 dark:bg-blue-950/30 rounded-2xl border border-blue-200/80 dark:border-blue-800/60 p-4">
+          <h4 class="text-xs font-extrabold text-blue-900 dark:text-blue-300 mb-2.5">تحلیل پسوندها و ویژگی‌های ساختاری این کد:</h4>
+          <div id="modalSuffixList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- بخش موارد مصرفی کامل (خودرویی و صنعتی) -->
+        <div class="bg-amber-50/60 dark:bg-amber-950/20 rounded-2xl border border-amber-200/80 dark:border-amber-800/50 p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h4 class="text-sm font-extrabold text-amber-950 dark:text-amber-200">موارد مصرفی دقیق (ماشین سنگین و کاربری صنعتی)</h4>
+          </div>
+          <div id="modalApplicationsList" class="space-y-2">
+            <!-- لیست موارد مصرفی -->
+          </div>
+        </div>
+
+        <!-- بخش قیمت، گارانتی و دکمه کپی برای مشتری -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+          <div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">قیمت لیست فروش شرکتی (WAYTOP / HRB):</div>
+            <div id="modalPriceValue" class="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5"></div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">شامل ۱ سال ضمانت تعویض در صورت خرابی بلبرینگ</div>
+          </div>
+
+          <button id="copyQuoteBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span id="copyQuoteBtnText">کپی مشخصات و قیمت برای مشتری</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال افزودن آیتم جدید و ابزار محاسبه کد/ابعاد -->
+  <div id="addToolModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">ابزار محاسبه شفت ISO و افزودن بلبرینگ جدید به لیست</h3>
+        <button id="closeAddModalBtn" type="button" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+        <!-- بخش اول: محاسبه‌گر سریع قطر شفت از روی کد استاندارد ISO -->
+        <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60">
+          <h4 class="text-xs font-extrabold text-indigo-900 dark:text-indigo-300 mb-2">محاسبه‌گر سریع قطر داخلی (Bore) از روی کد استاندارد ISO:</h4>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="boreCalcInput" type="text" placeholder="کد را وارد کنید (مثلاً 6208، 22215، 7312، 32219)" class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 text-sm font-mono outline-none" />
+            <div id="boreCalcResult" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 text-xs font-bold flex items-center text-indigo-700 dark:text-indigo-300">
+              قطر شفت: منتظر ورود کد...
+            </div>
+          </div>
+        </div>
+
+        <!-- بخش دوم: فرم افزودن بلبرینگ به پایگاه داده زنده -->
+        <form id="addBearingForm" class="space-y-4">
+          <h4 class="text-sm font-extrabold text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-2">افزودن کد جدید به دیتابیس آزمایشی برنامه</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">کد کامل بلبرینگ *</label>
+              <input id="newCode" required type="text" placeholder="مثال: 6310-2RS C3" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">دسته‌بندی اصلی *</label>
+              <select id="newCategory" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+                <option value="6000">صنعتی - سری ۶۰۰۰</option>
+                <option value="22000">صنعتی - سری ۲۲۰۰۰</option>
+                <option value="7000">صنعتی - سری ۷۰۰۰</option>
+                <option value="HOUSING">صنعتی - یاتاقان</option>
+                <option value="MAYLER">ماشین سنگین - مایلر و ده‌تن</option>
+                <option value="VOLVO">ماشین سنگین - ولوو / اکسور / ماک</option>
+                <option value="HOWO">ماشین سنگین - هوو / دانگ‌فنگ / البرز</option>
+                <option value="KHAVAR">ماشین سنگین - خاور</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">قطر داخلی d (mm) *</label>
+              <input id="newDInner" required type="number" step="0.1" placeholder="50" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">قطر خارجی D (mm) *</label>
+              <input id="newDOuter" required type="number" step="0.1" placeholder="110" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">عرض B (mm) *</label>
+              <input id="newWidth" required type="number" step="0.1" placeholder="27" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">نوع بلبرینگ *</label>
+              <input id="newType" required type="text" placeholder="مثال: شیار عمیق تک ردیفه" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">قیمت فروش (ریال)</label>
+              <input id="newPrice" type="text" placeholder="15,810,432 ریال" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">مورد مصرفی دقیق (خودرویی یا صنعتی) *</label>
+            <input id="newApplication" required type="text" placeholder="مثال: گیربکس صنعتی و الکتروموتورهای سنگین" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+              ذخیره و افزودن به لیست
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- پیام اعلان (Toast Notification بدون استفاده از alert) -->
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl transition">
+    <svg class="w-5 h-5 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">انجام شد!</span>
+  </div>
+
+  <!-- اسکریپت کامل دیتابیس، موتور جستجو و رابط کاربری -->
+  <script>
+    /**
+     * ۱. دیکشنری جامع پسوندهای جهانی (SKF/ISO) و پسوندهای تخصصی لیست WAYTOP / HRB
+     */
+    const SUFFIX_DICTIONARY = [
+      { token: "2RS", title: "دو طرف کاسه‌نمد لاستیکی (NBR)", desc: "آب‌بندی کامل در برابر گردوغبار و رطوبت، گریس‌کاری مادام‌العمر" },
+      { token: "ZZ", title: "دو طرف واشر فلزی (Shield)", desc: "محافظ فلزی غیرتماسی، مناسب برای دورهای بالا با اصطکاک کم" },
+      { token: "OPEN", title: "بدون آب‌بند (باز)", desc: "مناسب سیستم‌های غوطه‌ور در روغن یا واسکازین (مانند داخل گیربکس و دیفرانسیل)" },
+      { token: "C3", title: "لقی داخلی بیشتر از نرمال", desc: "مناسب دمای کاری بالا، انبساط حرارتی شفت و دینام‌ها/الکتروموتورها" },
+      { token: "TN", title: "قفسه پلی‌آمید تقویت‌شده با الیاف شیشه", desc: "کاهش صدا، وزن کمتر و عملکرد روان در دورهای بالا" },
+      { token: "TVP", title: "قفسه پنجره‌ای پلی‌آمید (PA66)", desc: "مقاومت بالا در برابر شتاب و ارتعاشات گیربکس و فرمان" },
+      { token: "IRON", title: "قفسه فلزی (فولادی/آهنی)", desc: "استحکام مکانیکی بالا در برابر شوک و حرارت شدید" },
+      { token: "CC", title: "طراحی بهینه غلتک‌های متقارن", desc: "قفسه فولادی پنجره‌ای بدون لبه میانی، ظرفیت بار شعاعی و محوری بالا" },
+      { token: "CA", title: "قفسه برنجی یک‌تکه ماشین‌کاری‌شده", desc: "مخصوص کاربری‌های فوق سنگین و معادن با لرزش شدید" },
+      { token: "W33", title: "شیار و سه سوراخ روغن‌کاری روی رینگ بیرونی", desc: "امکان روان‌کاری مجدد مستقیم به قلب بلبرینگ در حین کار" },
+      { token: "K", title: "سوراخ داخلی مخروطی (Tapered Bore 1:12)", desc: "نصب روی شفت مخروطی یا با بوش چاکدار (Adapter Sleeve)" },
+      { token: "NR", title: "شیار خار و فنر خار روی رینگ بیرونی", desc: "قفل شدن محوری بلبرینگ درون پوسته گیربکس بدون نیاز به پله" },
+      { token: "N", title: "شیار فنر خار روی رینگ بیرونی (بدون خار)", desc: "آماده برای نصب رینگ فنری قفل‌کن در پوسته" },
+      { token: "ZV3", title: "گرید لرزش و صدای بسیار پایین (V3)", desc: "تست‌شده از نظر آکوستیک و لرزش، ایده‌آل برای دینام و الکتروموتور" },
+      { token: "ZV1", title: "گرید کنترل لرزش استاندارد صنعتی (V1)", desc: "مناسب مصارف عمومی صنعتی" },
+      { token: "Z1", title: "سطح صدای استاندارد کنترل‌شده", desc: "تولید استاندارد صنعتی" },
+      { token: "Z2", title: "سطح صدای بهینه‌شده (کم‌صدا)", desc: "مناسب تجهیزات دوار با نیاز به صدای پایین" },
+      { token: "Z3", title: "سطح صدای بسیار پایین (Low Noise)", desc: "مناسب شفت‌های حساس و گیربکس‌ها" },
+      { token: "Z4", title: "گرید کنترل دقت و صدای ویژه (Z4)", desc: "مناسب تجهیزات دور بالا و حساس به ارتعاش" },
+      { token: "BP", title: "زاویه تماس ۴۰ درجه با قفسه پلی‌آمید", desc: "تحمل بار محوری بالا در یک جهت با اصطکاک پایین" },
+      { token: "BM", title: "زاویه تماس ۴۰ درجه با قفسه برنجی ماشین‌کاری‌شده", desc: "تحمل بارهای سنگین محوری و شعاعی در پمپ‌ها و گیربکس‌های صنعتی" },
+      { token: "EM", title: "ظرفیت بار تقویت‌شده با قفسه برنجی", desc: "رولبرینگ استوانه‌ای سنگین‌کار برای گیربکس‌های مایلر و ولوو" },
+      { token: "MB", title: "قفسه برنجی دو تکه ماشین‌کاری‌شده", desc: "پایداری بالا در سرعت و بارهای سنگین سری ۲۲۰۰۰" },
+      { token: "EX", title: "طراحی با ظرفیت بار ارتقایافته (Extended Capacity)", desc: "افزایش ظرفیت بار دینامیکی نسبت به نسخه استاندارد" },
+      { token: "NRB", title: "طراحی رولبرینگ استوانه‌ای سنگین سری N/NU", desc: "مناسب بارهای شعاعی بالا در گیربکس‌های سنگین" },
+      { token: "28 ROLL", title: "نسخه ۲۸ غلتکه تقویت‌شده", desc: "افزایش سطح تماس و ظرفیت بار در رولبرینگ‌های مخروطی و مندل" },
+      { token: "HALF GRIND", title: "سنگ‌زنی نیمه‌دقیق (اقتصادی)", desc: "مناسب کاربری‌های سبک و سرعت‌های پایین" }
+    ];
+
+    /**
+     * ۲. دیتابیس جامع و علمی بلبرینگ‌ها (ترکیب استاندارد SKF/ISO با لیست واقعی WAYTOP / HRB)
+     */
+    const INITIAL_BEARINGS = [
+      // --- سری ۶۰۰۰ (صنعتی + کاربردهای ماشین سنگین) ---
+      {
+        id: "b-608zz",
+        code: "608 ZZ",
+        baseCode: "608",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "ISUZU"],
+        type: "شیار عمیق تک ردیفه مینیاتوری",
+        d: 8, D: 22, B: 7,
+        dynamicLoad: "3.45 kN",
+        staticLoad: "1.37 kN",
+        maxRpm: "38,000 rpm",
+        sealCage: "دو طرف شیلد فلزی (ZZ) / قفسه فولادی",
+        equivalents: "SKF 608-2Z | FAG 608-2Z | WAYTOP 608 ZZ",
+        price: "456,000 ریال",
+        applications: [
+          { group: "ماشین سنگین (عمومی)", detail: "بلبرینگ استارت ماشین سنگین" },
+          { group: "صنعتی", detail: "ابزارآلات برقی، فن‌های صنعتی کوچک، موتورهای سبک و تجهیزات آزمایشگاهی" }
+        ]
+      },
+      {
+        id: "b-6002",
+        code: "6002-2RS IRON Z1",
+        baseCode: "6002",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000"],
+        type: "شیار عمیق تک ردیفه",
+        d: 15, D: 32, B: 9,
+        dynamicLoad: "5.85 kN",
+        staticLoad: "2.85 kN",
+        maxRpm: "14,000 rpm",
+        sealCage: "دو طرف کاسه‌نمد (2RS) / قفسه فلزی (IRON)",
+        equivalents: "SKF 6002-2RS1 | FAG 6002-2RSR | WAYTOP 6002-2RS",
+        price: "747,840 ریال",
+        applications: [
+          { group: "صنعتی", detail: "الکتروموتورهای کوچک، پمپ‌های سبک و مکانیزم‌های انتقال قدرت" }
+        ]
+      },
+      {
+        id: "b-6003",
+        code: "6003-2RS TN ZV3",
+        baseCode: "6003",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "VOLVO"],
+        type: "شیار عمیق تک ردیفه کم‌صدا",
+        d: 17, D: 35, B: 10,
+        dynamicLoad: "6.37 kN",
+        staticLoad: "3.25 kN",
+        maxRpm: "13,000 rpm",
+        sealCage: "دو طرف کاسه‌نمد (2RS) / قفسه پلی‌آمید (TN) / لرزش ZV3",
+        equivalents: "SKF 6003-2RS1 | FAG 6003-2RSR | WAYTOP 6003-2RS",
+        price: "1,665,920 ریال",
+        applications: [
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ دینام کوچک ولوو" },
+          { group: "صنعتی", detail: "الکتروموتورهای کم‌صدا و فن‌های تهویه" }
+        ]
+      },
+      {
+        id: "b-6004",
+        code: "6004-2RS IRON Z1",
+        baseCode: "6004",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000"],
+        type: "شیار عمیق تک ردیفه",
+        d: 20, D: 42, B: 12,
+        dynamicLoad: "9.95 kN",
+        staticLoad: "5.00 kN",
+        maxRpm: "11,000 rpm",
+        sealCage: "دو طرف کاسه‌نمد (2RS) / قفسه فلزی",
+        equivalents: "SKF 6004-2RS1 | FAG 6004-2RSR | WAYTOP 6004-2RS",
+        price: "1,246,400 ریال",
+        applications: [
+          { group: "صنعتی", detail: "پمپ‌های سانتریفیوژ سبک، نوار نقاله‌ها و الکتروموتورهای صنعتی" }
+        ]
+      },
+      {
+        id: "b-6005",
+        code: "6005-2RS FLOWER TN",
+        baseCode: "6005",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000"],
+        type: "شیار عمیق تک ردیفه قفسه پلی‌آمید",
+        d: 25, D: 47, B: 12,
+        dynamicLoad: "11.9 kN",
+        staticLoad: "5.85 kN",
+        maxRpm: "9,500 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / سری FLOWER",
+        equivalents: "SKF 6005-2RSH | FAG 6005-2RSR | WAYTOP 6005-2RS",
+        price: "1,945,600 ریال",
+        applications: [
+          { group: "صنعتی", detail: "الکتروموتورهای عمومی، پمپ‌های آب و تجهیزات انتقال قدرت سبک" }
+        ]
+      },
+      {
+        id: "b-6006",
+        code: "6006-2RS TN ZV3",
+        baseCode: "6006",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000"],
+        type: "شیار عمیق تک ردیفه کم‌لرزش",
+        d: 30, D: 55, B: 13,
+        dynamicLoad: "13.8 kN",
+        staticLoad: "8.30 kN",
+        maxRpm: "8,000 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لرزش ZV3",
+        equivalents: "SKF 6006-2RSH | FAG 6006-2RSR | WAYTOP 6006-2RS",
+        price: "2,498,880 ریال",
+        applications: [
+          { group: "صنعتی", detail: "الکتروموتورهای صنعتی، فن‌های سانتریفیوژ و گیربکس‌های سبک" }
+        ]
+      },
+      {
+        id: "b-6008",
+        code: "6008-2RS",
+        baseCode: "6008",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000"],
+        type: "شیار عمیق تک ردیفه",
+        d: 40, D: 68, B: 15,
+        dynamicLoad: "17.8 kN",
+        staticLoad: "11.0 kN",
+        maxRpm: "6,300 rpm",
+        sealCage: "دو طرف کاسه‌نمد (2RS) / قفسه فولادی",
+        equivalents: "SKF 6008-2RS1 | FAG 6008-2RSR",
+        price: "3,325,760 ریال",
+        applications: [
+          { group: "صنعتی", detail: "گیربکس‌های حلزونی، پمپ‌های آب صنعتی و شفت‌های با فضای محدود شعاعی" }
+        ]
+      },
+      {
+        id: "b-6010nr",
+        code: "6010 NR OPEN",
+        baseCode: "6010",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "ISUZU"],
+        type: "شیار عمیق باز با شیار و فنر خار",
+        d: 50, D: 80, B: 16,
+        dynamicLoad: "22.9 kN",
+        staticLoad: "15.6 kN",
+        maxRpm: "11,000 rpm",
+        sealCage: "باز (OPEN) / دارای شیار و خار (NR)",
+        equivalents: "SKF 6010 NR | FAG 6010-NR",
+        price: "4,991,680 ریال",
+        applications: [
+          { group: "ایسوزو / هیوندا / ماشین سنگین", detail: "بلبرینگ گیربکس ماشین سنگین و ایسوزو" },
+          { group: "صنعتی", detail: "گیربکس‌های صنعتی روغنی با قفل محوری خار" }
+        ]
+      },
+      {
+        id: "b-6019zz",
+        code: "6019 ZZ",
+        baseCode: "6019",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "HOWO"],
+        type: "شیار عمیق تک ردیفه بزرگ",
+        d: 95, D: 145, B: 24,
+        dynamicLoad: "63.7 kN",
+        staticLoad: "54.0 kN",
+        maxRpm: "5,600 rpm",
+        sealCage: "دو طرف شیلد فلزی (ZZ)",
+        equivalents: "SKF 6019-2Z | FAG 6019-2Z",
+        price: "18,647,360 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ / البرز", detail: "بلبرینگ ته شفت جفت‌کن هوو" },
+          { group: "صنعتی", detail: "الکتروموتورهای بزرگ و شفت‌های اصلی ماشین‌آلات" }
+        ]
+      },
+      {
+        id: "b-6201",
+        code: "6201-2RS TN ZV3 C3",
+        baseCode: "6201",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "KHAVAR", "VOLVO", "BUS", "KAVIAN", "NISSAN"],
+        type: "شیار عمیق تک ردیفه دور بالا",
+        d: 12, D: 32, B: 10,
+        dynamicLoad: "7.28 kN",
+        staticLoad: "3.10 kN",
+        maxRpm: "15,000 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لقی C3 / کم‌صدا ZV3",
+        equivalents: "SKF 6201-2RSH/C3 | FAG 6201-2RSR-C3",
+        price: "1,386,240 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ دینام کوچک قدیم و جدید ده تن" },
+          { group: "خاور و ۹۱۱", detail: "بلبرینگ دینام کوچک ۹۱۱" },
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ دینام قدیم کوچک ولوو" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ مینی‌بوس ۳۰۹" },
+          { group: "نیسان و مزدا", detail: "بلبرینگ دینام بزرگ نیسان" },
+          { group: "صنعتی", detail: "الکتروموتورها و دینام‌های صنعتی دور بالا" }
+        ]
+      },
+      {
+        id: "b-6202",
+        code: "6202-2RS TN ZV3 C3",
+        baseCode: "6202",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "BUS", "NISSAN"],
+        type: "شیار عمیق تک ردیفه دور بالا",
+        d: 15, D: 35, B: 11,
+        dynamicLoad: "8.06 kN",
+        staticLoad: "3.75 kN",
+        maxRpm: "13,000 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لقی C3 / لرزش ZV3",
+        equivalents: "SKF 6202-2RSH/C3 | FAG 6202-2RSR-C3",
+        price: "1,544,320 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ ته میلنگ مینی‌بوس هیوندا کروز" },
+          { group: "نیسان و مزدا", detail: "بلبرینگ دینام بزرگ نیسان" },
+          { group: "صنعتی", detail: "الکتروموتورهای تک‌فاز و سه‌فاز کوچک" }
+        ]
+      },
+      {
+        id: "b-6203",
+        code: "6203-2RS TN ZV3",
+        baseCode: "6203",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "KHAVAR", "BUS", "KAVIAN", "ISUZU", "NISSAN"],
+        type: "شیار عمیق تک ردیفه پرکاربرد",
+        d: 17, D: 40, B: 12,
+        dynamicLoad: "9.95 kN",
+        staticLoad: "4.75 kN",
+        maxRpm: "12,000 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / کم‌صدا ZV3",
+        equivalents: "SKF 6203-2RSH | FAG 6203-2RSR",
+        price: "1,781,440 ریال",
+        applications: [
+          { group: "خاور و ۹۱۱", detail: "بلبرینگ واترپمپ کوچک و دینام بزرگ ۹۱۱" },
+          { group: "اتوبوس و مینی‌بوس", detail: "واترپمپ کوچک اتوبوس ۳۰۲ و ۳۰۹ / دینام بزرگ مینی‌بوس ۳۰۹" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ ته میلنگ ایسوزو ۵ تن و کامیون هیوندا مایتی" },
+          { group: "نیسان و مزدا", detail: "بلبرینگ دینام بزرگ نیسان" }
+        ]
+      },
+      {
+        id: "b-6204",
+        code: "6204-2RS TN C3",
+        baseCode: "6204",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "KHAVAR", "BUS", "KAVIAN"],
+        type: "شیار عمیق تک ردیفه استاندارد",
+        d: 20, D: 47, B: 14,
+        dynamicLoad: "13.5 kN",
+        staticLoad: "6.55 kN",
+        maxRpm: "10,000 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لقی C3",
+        equivalents: "SKF 6204-2RSH/C3 | FAG 6204-2RSR-C3",
+        price: "2,109,760 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ واترپمپ بزرگ قدیم ده تن" },
+          { group: "خاور و ۹۱۱", detail: "بلبرینگ ته میلنگ ۹۱۱" },
+          { group: "اتوبوس و مینی‌بوس", detail: "دینام کوچک قدیم و ته میلنگ اتوبوس ۳۰۲ و ۳۰۹" },
+          { group: "صنعتی", detail: "الکتروموتورها، پمپ‌های آب، رولیک‌ها و ماشین‌آلات عمومی" }
+        ]
+      },
+      {
+        id: "b-6205",
+        code: "6205-2RS TN ZV3",
+        baseCode: "6205",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "KAVIAN", "HOWO", "ISUZU"],
+        type: "شیار عمیق تک ردیفه",
+        d: 25, D: 52, B: 15,
+        dynamicLoad: "14.8 kN",
+        staticLoad: "7.80 kN",
+        maxRpm: "8,500 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لرزش ZV3",
+        equivalents: "SKF 6205-2RSH | FAG 6205-2RSR",
+        price: "2,802,880 ریال",
+        applications: [
+          { group: "کاویان / الوند", detail: "بلبرینگ ته میلنگ کاویان" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ ته میلنگ دانگ‌فنگ" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ ته میلنگ ایسوزو ۶ تن" },
+          { group: "صنعتی", detail: "الکتروموتورهای صنعتی ۵.۵ تا ۱۱ کیلووات و پمپ‌ها" }
+        ]
+      },
+      {
+        id: "b-6206",
+        code: "6206-2RS TN",
+        baseCode: "6206",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "KHAVAR", "VOLVO", "BUS"],
+        type: "شیار عمیق تک ردیفه",
+        d: 30, D: 62, B: 16,
+        dynamicLoad: "20.3 kN",
+        staticLoad: "11.2 kN",
+        maxRpm: "7,500 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN",
+        equivalents: "SKF 6206-2RS1 | FAG 6206-2RSR",
+        price: "3,155,520 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ واترپمپ بزرگ ده تن" },
+          { group: "خاور و ۹۱۱", detail: "بلبرینگ واترپمپ بزرگ ۹۱۱" },
+          { group: "ولوو / اکسور / ماک", detail: "دینام قدیم بزرگ و تسمه‌سفت‌کن ولوو" },
+          { group: "اتوبوس و مینی‌بوس", detail: "واترپمپ بزرگ اتوبوس ۳۰۲ و ۳۰۹" }
+        ]
+      },
+      {
+        id: "b-6207",
+        code: "6207-2RS IRON Z1",
+        baseCode: "6207",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "BUS", "ISUZU"],
+        type: "شیار عمیق تک ردیفه",
+        d: 35, D: 72, B: 17,
+        dynamicLoad: "27.0 kN",
+        staticLoad: "15.3 kN",
+        maxRpm: "6,300 rpm",
+        sealCage: "2RS / قفسه فولادی IRON",
+        equivalents: "SKF 6207-2RS1 | FAG 6207-2RSR",
+        price: "3,879,040 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ گاردان مینی‌بوس ۳۰۹" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ دنده ریز ایسوزو ۵ تن" },
+          { group: "صنعتی", detail: "الکتروموتورهای صنعتی، پمپ‌ها و تجهیزات کشاورزی" }
+        ]
+      },
+      {
+        id: "b-6212open",
+        code: "6212 OPEN",
+        baseCode: "6212",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "HOWO"],
+        type: "شیار عمیق باز سنگین",
+        d: 60, D: 110, B: 22,
+        dynamicLoad: "55.3 kN",
+        staticLoad: "36.0 kN",
+        maxRpm: "7,500 rpm",
+        sealCage: "باز (OPEN) / قفسه فولادی پرچ‌شده",
+        equivalents: "SKF 6212 | FAG 6212",
+        price: "10,366,400 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ جفت‌کن گیربکس مایلر / دیفرانسیل ده تن" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ جفت‌کن هوو" },
+          { group: "صنعتی", detail: "گیربکس‌های صنعتی سنگین و الکتروموتورهای بزرگ" }
+        ]
+      },
+      {
+        id: "b-6212n",
+        code: "6212N",
+        baseCode: "6212",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "HOWO"],
+        type: "شیار عمیق باز دارای شیار خار (N)",
+        d: 60, D: 110, B: 22,
+        dynamicLoad: "55.3 kN",
+        staticLoad: "36.0 kN",
+        maxRpm: "7,500 rpm",
+        sealCage: "باز (OPEN) / دارای شیار فنر خار روی رینگ بیرونی (N)",
+        equivalents: "SKF 6212 N | FAG 6212-N",
+        price: "10,700,800 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ جفت‌کن گیربکس مایلر / دیفرانسیل ده تن" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ جفت‌کن هوو" }
+        ]
+      },
+      {
+        id: "b-6303",
+        code: "6303-2RS TN C3 ZV3",
+        baseCode: "6303",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "BUS", "ISUZU"],
+        type: "شیار عمیق سری سنگین (۶۳۰۰)",
+        d: 17, D: 47, B: 14,
+        dynamicLoad: "14.3 kN",
+        staticLoad: "6.55 kN",
+        maxRpm: "11,000 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لقی C3 / کم‌صدا ZV3",
+        equivalents: "SKF 6303-2RSH/C3 | FAG 6303-2RSR-C3",
+        price: "2,802,880 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ دینام بزرگ جدید ده تن" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ دینام بزرگ جدید اتوبوس ۳۰۲" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ دینام ایسوزو ۵ تن" },
+          { group: "صنعتی", detail: "دینام‌های سنگین صنعتی و الکتروموتورهای پربار" }
+        ]
+      },
+      {
+        id: "b-6304",
+        code: "6304-2RS TN C3 ZV3",
+        baseCode: "6304",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "VOLVO", "BUS", "KAVIAN"],
+        type: "شیار عمیق سری سنگین (۶۳۰۰)",
+        d: 20, D: 52, B: 15,
+        dynamicLoad: "16.8 kN",
+        staticLoad: "7.80 kN",
+        maxRpm: "9,500 rpm",
+        sealCage: "2RS / قفسه پلی‌آمید TN / لقی C3 / کم‌صدا ZV3",
+        equivalents: "SKF 6304-2RSH/C3 | FAG 6304-2RSR-C3",
+        price: "2,778,560 ریال",
+        applications: [
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ تسمه‌سفت‌کن اکسور" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ پروانه تک‌ساچمه اتوبوس ۳۰۲" },
+          { group: "کاویان / الوند", detail: "بلبرینگ تسمه‌سفت‌کن کاویان" },
+          { group: "صنعتی", detail: "الکتروموتورهای صنعتی، پمپ‌ها و فن‌های سنگین" }
+        ]
+      },
+      {
+        id: "b-6305",
+        code: "6305-2RS IRON",
+        baseCode: "6305",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "BUS", "HOWO", "ISUZU"],
+        type: "شیار عمیق سری سنگین (۶۳۰۰)",
+        d: 25, D: 62, B: 17,
+        dynamicLoad: "23.4 kN",
+        staticLoad: "11.6 kN",
+        maxRpm: "7,500 rpm",
+        sealCage: "2RS / قفسه فلزی IRON",
+        equivalents: "SKF 6305-2RS1 | FAG 6305-2RSR",
+        price: "2,808,960 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "دینام بزرگ مینی‌بوس هیوندا کروز / دینام بزرگ قدیم اتوبوس ۳۰۲" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ ته میلنگ هوو" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ دینام بزرگ کامیون هیوندا مایتی" }
+        ]
+      },
+      {
+        id: "b-6307nr",
+        code: "6307-2RS NR C3 KBC",
+        baseCode: "6307",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "BUS", "HOWO", "ISUZU"],
+        type: "شیار عمیق سنگین با شیار و فنر خار",
+        d: 35, D: 80, B: 21,
+        dynamicLoad: "35.1 kN",
+        staticLoad: "19.0 kN",
+        maxRpm: "6,000 rpm",
+        sealCage: "2RS / شیار و فنر خار (NR) / لقی C3",
+        equivalents: "SKF 6307-2RS1NR/C3 | FAG 6307-2RSR-NR-C3",
+        price: "9,028,800 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ سر گیربکس مینی‌بوس هیوندا کروز" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ گیربکس فوتون" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ سر گیربکس کامیون هیوندا مایتی" }
+        ]
+      },
+      {
+        id: "b-6308nr",
+        code: "6308-2RS NR C3 KBC",
+        baseCode: "6308",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "BUS", "ISUZU"],
+        type: "شیار عمیق سنگین با شیار و فنر خار",
+        d: 40, D: 90, B: 23,
+        dynamicLoad: "42.3 kN",
+        staticLoad: "24.0 kN",
+        maxRpm: "5,300 rpm",
+        sealCage: "2RS / شیار و فنر خار (NR) / لقی C3",
+        equivalents: "SKF 6308-2RS1NR/C3 | FAG 6308-2RSR-NR-C3",
+        price: "10,373,088 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ ته گیربکس مینی‌بوس هیوندا کروز" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ ته گیربکس کامیون هیوندا مایتی" }
+        ]
+      },
+      {
+        id: "b-6309nr",
+        code: "6309NR",
+        baseCode: "6309",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "HOWO"],
+        type: "شیار عمیق باز با شیار و فنر خار",
+        d: 45, D: 100, B: 25,
+        dynamicLoad: "55.3 kN",
+        staticLoad: "31.5 kN",
+        maxRpm: "7,500 rpm",
+        sealCage: "باز / شیار و فنر خار (NR)",
+        equivalents: "SKF 6309 NR | FAG 6309-NR",
+        price: "12,038,400 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ / فوتون", detail: "بلبرینگ سرگیربکس فوتون" },
+          { group: "صنعتی", detail: "گیربکس‌های صنعتی و شفت‌های اصلی" }
+        ]
+      },
+      {
+        id: "b-6312nr",
+        code: "6312NR Z3",
+        baseCode: "6312",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "HOWO"],
+        type: "شیار عمیق سنگین با شیار و فنر خار",
+        d: 60, D: 130, B: 31,
+        dynamicLoad: "85.2 kN",
+        staticLoad: "52.0 kN",
+        maxRpm: "6,000 rpm",
+        sealCage: "باز / شیار و خار (NR) / کم‌صدا Z3",
+        equivalents: "SKF 6312 NR | FAG 6312-NR",
+        price: "24,745,600 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ ته پینیون هوو" },
+          { group: "صنعتی", detail: "گیربکس‌های سنگین صنعتی و ماشین‌آلات راه‌سازی" }
+        ]
+      },
+      {
+        id: "b-6314n",
+        code: "6314N",
+        baseCode: "6314",
+        series: "6000",
+        tags: ["INDUSTRIAL", "6000", "TRUCK_ALL", "MAYLER", "HOWO"],
+        type: "شیار عمیق سنگین دارای شیار خار (N)",
+        d: 70, D: 150, B: 35,
+        dynamicLoad: "111 kN",
+        staticLoad: "68.0 kN",
+        maxRpm: "5,000 rpm",
+        sealCage: "باز / شیار خار روی رینگ بیرونی (N)",
+        equivalents: "SKF 6314 N | FAG 6314-N",
+        price: "26,752,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ گیربکس و پینیون گیربکس مایلر / ده تن" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ گیربکس و پینیون هوو" }
+        ]
+      },
+
+      // --- سری ۲۲۰۰۰ (رولبرینگ خودتنظیم بشکه‌ای صنعتی) ---
+      {
+        id: "b-22208",
+        code: "22208 CC/W33",
+        baseCode: "22208",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم بشکه‌ای دو ردیفه",
+        d: 40, D: 80, B: 23,
+        dynamicLoad: "98.5 kN",
+        staticLoad: "90.0 kN",
+        maxRpm: "8,000 rpm",
+        sealCage: "قفسه فولادی CC / شیار و ۳ سوراخ روغن‌کاری W33",
+        equivalents: "SKF 22208 E | FAG 22208-E1-XL",
+        price: "10,573,913 ریال",
+        applications: [
+          { group: "صنعتی (سنگین)", detail: "صنایع فولاد، نوار نقاله‌های معادن، فن‌های صنعتی و گیربکس‌ها" }
+        ]
+      },
+      {
+        id: "b-22211k",
+        code: "22211 K/CC/W33",
+        baseCode: "22211",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم بشکه‌ای سوراخ مخروطی",
+        d: 55, D: 100, B: 25,
+        dynamicLoad: "129 kN",
+        staticLoad: "127 kN",
+        maxRpm: "6,300 rpm",
+        sealCage: "سوراخ مخروطی K (1:12) / قفسه CC / شیار روغن W33",
+        equivalents: "SKF 22211 EK | FAG 22211-E1-XL-K (نصب با بوش H311)",
+        price: "13,217,391 ریال",
+        applications: [
+          { group: "صنعتی (سنگین)", detail: "نصب با بوش چاکدار H311 روی شفت‌های بلند، سنگ‌شکن‌ها و تجهیزات سیمان" }
+        ]
+      },
+      {
+        id: "b-22215",
+        code: "22215 CC/W33",
+        baseCode: "22215",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم بشکه‌ای دو ردیفه",
+        d: 75, D: 130, B: 31,
+        dynamicLoad: "217 kN",
+        staticLoad: "240 kN",
+        maxRpm: "4,800 rpm",
+        sealCage: "قفسه فولادی CC / شیار و سوراخ روغن W33",
+        equivalents: "SKF 22215 E | FAG 22215-E1-XL",
+        price: "21,676,522 ریال",
+        applications: [
+          { group: "صنعتی (سنگین)", detail: "کارخانجات سیمان، کاغذسازی، کوره دوار، گیربکس‌های سنگین و درام نوار نقاله" }
+        ]
+      },
+      {
+        id: "b-22220ca",
+        code: "22220 CA/W33",
+        baseCode: "22220",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم بشکه‌ای قفسه برنجی",
+        d: 100, D: 180, B: 46,
+        dynamicLoad: "433 kN",
+        staticLoad: "490 kN",
+        maxRpm: "3,400 rpm",
+        sealCage: "قفسه برنجی یک‌تکه CA / شیار و سوراخ روغن W33",
+        equivalents: "SKF 22220 E | FAG 22220-E1-XL-M",
+        price: "106,704,000 ریال",
+        applications: [
+          { group: "صنعتی (فوق سنگین)", detail: "سنگ‌شکن‌های معدنی، نورد فولاد، آسیاب‌های گلوله‌ای (Ball Mill)" }
+        ]
+      },
+      {
+        id: "b-22230mb",
+        code: "22230 MB/W33",
+        baseCode: "22230",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم بشکه‌ای سنگین قفسه برنجی",
+        d: 150, D: 270, B: 73,
+        dynamicLoad: "915 kN",
+        staticLoad: "1,120 kN",
+        maxRpm: "2,200 rpm",
+        sealCage: "قفسه برنجی ماشین‌کاری MB / شیار و سوراخ روغن W33",
+        equivalents: "SKF 22230 CC/W33 | FAG 22230-E1-XL-MB",
+        price: "227,339,130 ریال",
+        applications: [
+          { group: "صنعتی (فوق سنگین)", detail: "آسیاب‌های سیمان و معدن، نوردهای سنگین و گیربکس‌های صنعتی بزرگ" }
+        ]
+      },
+      {
+        id: "b-22310ca",
+        code: "22310 CA/W33",
+        baseCode: "22310",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم سری فوق سنگین (۲۲۳۰۰)",
+        d: 50, D: 110, B: 40,
+        dynamicLoad: "228 kN",
+        staticLoad: "224 kN",
+        maxRpm: "4,800 rpm",
+        sealCage: "قفسه برنجی CA / شیار و سوراخ روغن W33",
+        equivalents: "SKF 22310 E | FAG 22310-E1-XL-M",
+        price: "34,893,913 ریال",
+        applications: [
+          { group: "صنعتی (فوق سنگین)", detail: "سرندهای لرزان (Vibrating Screens)، معادن شن و ماسه و شوک‌های شدید شعاعی" }
+        ]
+      },
+      {
+        id: "b-22316ca",
+        code: "22316 CA/W33",
+        baseCode: "22316",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم سری فوق سنگین (۲۲۳۰۰)",
+        d: 80, D: 170, B: 58,
+        dynamicLoad: "510 kN",
+        staticLoad: "530 kN",
+        maxRpm: "3,200 rpm",
+        sealCage: "قفسه برنجی CA / شیار و سوراخ روغن W33",
+        equivalents: "SKF 22316 E | FAG 22316-E1-XL-M",
+        price: "95,165,217 ریال",
+        applications: [
+          { group: "صنعتی (فوق سنگین)", detail: "سنگ‌شکن‌های فکی و مخروطی، صنایع سیمان، فولاد و گیربکس‌های معدنی" }
+        ]
+      },
+      {
+        id: "b-24036cc",
+        code: "24036 CC/W33 C3",
+        baseCode: "24036",
+        series: "22000",
+        tags: ["INDUSTRIAL", "22000"],
+        type: "رولبرینگ خودتنظیم بشکه‌ای پهن سری ۲۴۰۰۰",
+        d: 180, D: 280, B: 100,
+        dynamicLoad: "1,080 kN",
+        staticLoad: "1,660 kN",
+        maxRpm: "1,900 rpm",
+        sealCage: "قفسه CC / شیار و سوراخ روغن W33 / لقی C3",
+        equivalents: "SKF 24036 ECA/W33 | FAG 24036-E-K-MB-C3",
+        price: "682,017,391 ریال",
+        applications: [
+          { group: "صنعتی (فوق سنگین)", detail: "غلتک‌های نورد فولاد، پرس‌های سنگین، کاغذسازی و شفت‌های با بار شعاعی بسیار بالا" }
+        ]
+      },
+
+      // --- سری ۷۰۰۰ (بلبرینگ تماس زاویه‌ای تک ردیفه صنعتی) ---
+      {
+        id: "b-7307bp",
+        code: "7307 BP",
+        baseCode: "7307",
+        series: "7000",
+        tags: ["INDUSTRIAL", "7000"],
+        type: "بلبرینگ تماس زاویه‌ای ۴۰ درجه",
+        d: 35, D: 80, B: 21,
+        dynamicLoad: "39.0 kN",
+        staticLoad: "24.5 kN",
+        maxRpm: "10,000 rpm",
+        sealCage: "زاویه تماس ۴۰ درجه (B) / قفسه پلی‌آمید (P)",
+        equivalents: "SKF 7307 BEP | FAG 7307-B-XL-TVP",
+        price: "23,584,502 ریال",
+        applications: [
+          { group: "صنعتی (دقیق و پرفشار)", detail: "پمپ‌های سانتریفیوژ عمودی و افقی، کمپرسورها و گیربکس‌های با بار محوری بالا" }
+        ]
+      },
+      {
+        id: "b-7308bm",
+        code: "7308 BM",
+        baseCode: "7308",
+        series: "7000",
+        tags: ["INDUSTRIAL", "7000"],
+        type: "بلبرینگ تماس زاویه‌ای قفسه برنجی",
+        d: 40, D: 90, B: 23,
+        dynamicLoad: "49.4 kN",
+        staticLoad: "33.5 kN",
+        maxRpm: "9,000 rpm",
+        sealCage: "زاویه تماس ۴۰ درجه (B) / قفسه برنجی ماشین‌کاری (M)",
+        equivalents: "SKF 7308 BEM | FAG 7308-B-XL-MP",
+        price: "35,285,341 ریال",
+        applications: [
+          { group: "صنعتی (پرفشار و حرارتی)", detail: "پمپ‌های پرفشار پتروشیمی و پالایشگاه‌ها، اسپیندل‌ها و گیربکس‌های صنعتی" }
+        ]
+      },
+      {
+        id: "b-7310bp",
+        code: "7310 BP",
+        baseCode: "7310",
+        series: "7000",
+        tags: ["INDUSTRIAL", "7000"],
+        type: "بلبرینگ تماس زاویه‌ای ۴۰ درجه",
+        d: 50, D: 110, B: 27,
+        dynamicLoad: "74.1 kN",
+        staticLoad: "51.0 kN",
+        maxRpm: "7,500 rpm",
+        sealCage: "زاویه تماس ۴۰ درجه (B) / قفسه پلی‌آمید (P)",
+        equivalents: "SKF 7310 BEP | FAG 7310-B-XL-TVP",
+        price: "39,307,504 ریال",
+        applications: [
+          { group: "صنعتی", detail: "الکتروپمپ‌های بزرگ آب‌رسانی، کمپرسورهای اسکرو و گیربکس‌های صنعتی" }
+        ]
+      },
+      {
+        id: "b-7312bm",
+        code: "7312 BM",
+        baseCode: "7312",
+        series: "7000",
+        tags: ["INDUSTRIAL", "7000"],
+        type: "بلبرینگ تماس زاویه‌ای قفسه برنجی",
+        d: 60, D: 130, B: 31,
+        dynamicLoad: "104 kN",
+        staticLoad: "76.5 kN",
+        maxRpm: "6,300 rpm",
+        sealCage: "زاویه تماس ۴۰ درجه (B) / قفسه برنجی (M)",
+        equivalents: "SKF 7312 BEM | FAG 7312-B-XL-MP",
+        price: "75,872,624 ریال",
+        applications: [
+          { group: "صنعتی (سنگین)", detail: "پمپ‌های صنعتی سنگین، توربین‌ها و تجهیزات انتقال قدرت" }
+        ]
+      },
+
+      // --- یاتاقان‌ها و ریل/واگن خطی ---
+      {
+        id: "b-uc205",
+        code: "UC205",
+        baseCode: "UC205",
+        series: "HOUSING",
+        tags: ["INDUSTRIAL", "HOUSING"],
+        type: "بلبرینگ داخل یاتاقانی (Insert Bearing) آلن‌خور",
+        d: 25, D: 52, B: 34.1,
+        dynamicLoad: "14.0 kN",
+        staticLoad: "7.85 kN",
+        maxRpm: "7,000 rpm",
+        sealCage: "کاسه‌نمد دوبل + واشر فلزی / قفل پیچ آلن روی رینگ داخلی کشیده",
+        equivalents: "SKF YAR 205-2F | FYH UC205 | Asahi UC205",
+        price: "2,347,488 ریال",
+        applications: [
+          { group: "صنعتی و کشاورزی", detail: "مغزی یاتاقان‌های P205 / F205 / FL205، ماشین‌آلات کشاورزی، نوار نقاله و صنایع غذایی" }
+        ]
+      },
+      {
+        id: "b-ucp204",
+        code: "UCP204",
+        baseCode: "UCP204",
+        series: "HOUSING",
+        tags: ["INDUSTRIAL", "HOUSING"],
+        type: "یاتاقان پایه دار چدنی کامل (Pillow Block)",
+        d: 20, D: 47, B: 31,
+        dynamicLoad: "12.8 kN",
+        staticLoad: "6.65 kN",
+        maxRpm: "8,500 rpm",
+        sealCage: "پوسته چدنی P204 + بلبرینگ UC204 با گریس‌خور",
+        equivalents: "SKF SY 20 TF | FYH UCP204 | WAYTOP UCP204",
+        price: "5,128,358 ریال",
+        applications: [
+          { group: "صنعتی و کشاورزی", detail: "نوار نقاله‌ها، فن‌های هواساز، دستگاه‌های بسته‌بندی و ادوات کشاورزی" }
+        ]
+      },
+      {
+        id: "b-ucp208",
+        code: "UCP208",
+        baseCode: "UCP208",
+        series: "HOUSING",
+        tags: ["INDUSTRIAL", "HOUSING"],
+        type: "یاتاقان پایه دار چدنی کامل (Pillow Block)",
+        d: 40, D: 80, B: 49.2,
+        dynamicLoad: "30.7 kN",
+        staticLoad: "19.0 kN",
+        maxRpm: "4,800 rpm",
+        sealCage: "پوسته چدنی P208 + بلبرینگ UC208 با گریس‌خور",
+        equivalents: "SKF SY 40 TF | FYH UCP208 | WAYTOP UCP208",
+        price: "12,742,178 ریال",
+        applications: [
+          { group: "صنعتی و کشاورزی", detail: "نوار نقاله‌های صنعتی، میکسرها، فن‌های سانتریفیوژ و ماشین‌آلات خط تولید" }
+        ]
+      },
+      {
+        id: "b-ucf206",
+        code: "UCF206",
+        baseCode: "UCF206",
+        series: "HOUSING",
+        tags: ["INDUSTRIAL", "HOUSING"],
+        type: "یاتاقان فلنج‌دار چهارپیچ مربعی",
+        d: 30, D: 62, B: 38.1,
+        dynamicLoad: "19.5 kN",
+        staticLoad: "11.3 kN",
+        maxRpm: "6,300 rpm",
+        sealCage: "پوسته چدنی چهارپیچ F206 + بلبرینگ UC206",
+        equivalents: "SKF FY 30 TF | FYH UCF206 | WAYTOP UCF206",
+        price: "7,807,346 ریال",
+        applications: [
+          { group: "صنعتی", detail: "نصب عمودی روی بدنه دستگاه‌ها، میکسرها، نوار نقاله‌ها و ماشین‌آلات صنعتی" }
+        ]
+      },
+      {
+        id: "b-ucfl205",
+        code: "UCFL205",
+        baseCode: "UCFL205",
+        series: "HOUSING",
+        tags: ["INDUSTRIAL", "HOUSING"],
+        type: "یاتاقان فلنج‌دار دوپیچ بیضی",
+        d: 25, D: 52, B: 34.1,
+        dynamicLoad: "14.0 kN",
+        staticLoad: "7.85 kN",
+        maxRpm: "7,000 rpm",
+        sealCage: "پوسته چدنی دوپیچ FL205 + بلبرینگ UC205",
+        equivalents: "SKF FYT 25 TF | FYH UCFL205 | WAYTOP UCFL205",
+        price: "5,417,280 ریال",
+        applications: [
+          { group: "صنعتی", detail: "فضاهای باریک نصب دیواری در نوار نقاله و خطوط بسته‌بندی" }
+        ]
+      },
+      {
+        id: "b-hgh20",
+        code: "HGH20",
+        baseCode: "HGH20",
+        series: "LINEAR",
+        tags: ["INDUSTRIAL", "LINEAR"],
+        type: "واگن راهنمای خطی (Linear Guideway Block)",
+        d: 20, D: 44, B: 77.5,
+        dynamicLoad: "17.75 kN",
+        staticLoad: "27.76 kN",
+        maxRpm: "Linear 5 m/s",
+        sealCage: "واگن چهارردیفه ساچمه‌ای سنگین‌کار (مطابق ریل HGR20)",
+        equivalents: "HIWIN HGH20CA | PMI MSA20E | WAYTOP HGH20",
+        price: "12,205,177 ریال",
+        applications: [
+          { group: "صنعتی و اتوماسیون", detail: "دستگاه‌های CNC، برش لیزر، پلاسما، چوب‌بری و خطوط اتوماسیون دقیق" }
+        ]
+      },
+      {
+        id: "b-hgr25",
+        code: "HGR25",
+        baseCode: "HGR25",
+        series: "LINEAR",
+        tags: ["INDUSTRIAL", "LINEAR"],
+        type: "ریل راهنمای خطی سنگین‌کار (Linear Profile Rail)",
+        d: 23, D: 22, B: 1000,
+        dynamicLoad: "26.6 kN (با واگن HGH25)",
+        staticLoad: "39.8 kN (با واگن HGH25)",
+        maxRpm: "Linear 5 m/s",
+        sealCage: "ریل فولادی سنگ‌زنی‌شده (عرض ریل 23mm / ارتفاع 22mm)",
+        equivalents: "HIWIN HGR25R | PMI MSR25 | WAYTOP HGR25",
+        price: "39,442,176 ریال",
+        applications: [
+          { group: "صنعتی و اتوماسیون", detail: "فرز CNC، دستگاه‌های سنگ‌زنی و خطوط حرکت دقیق صنعتی" }
+        ]
+      },
+      {
+        id: "b-hgw25",
+        code: "HGW25",
+        baseCode: "HGW25",
+        series: "LINEAR",
+        tags: ["INDUSTRIAL", "LINEAR"],
+        type: "واگن خطی فلنج‌دار از پایین (Flanged Linear Block)",
+        d: 23, D: 48, B: 84,
+        dynamicLoad: "26.6 kN",
+        staticLoad: "39.8 kN",
+        maxRpm: "Linear 5 m/s",
+        sealCage: "واگن فلنج‌دار سری HGW (مطابق ریل HGR25)",
+        equivalents: "HIWIN HGW25CC | PMI MSB25S | WAYTOP HGW25",
+        price: "18,077,664 ریال",
+        applications: [
+          { group: "صنعتی و اتوماسیون", detail: "میزهای کار CNC، دستگاه‌های برش و رباتیک صنعتی" }
+        ]
+      },
+
+      // --- اختصاصی ماشین سنگین (مایلر، ده‌تن، خاور، ولوو، اکسور، ماک، داف، هوو، دانگ‌فنگ، ایسوزو، نیسان) ---
+      {
+        id: "b-32219",
+        code: "32219",
+        baseCode: "32219",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER", "VOLVO", "HOWO"],
+        type: "رولبرینگ مخروطی تک ردیفه سنگین (Tapered Roller)",
+        d: 95, D: 170, B: 45.5,
+        dynamicLoad: "319 kN",
+        staticLoad: "440 kN",
+        maxRpm: "3,400 rpm",
+        sealCage: "باز / قفسه فولادی سنگین",
+        equivalents: "SKF 32219 | FAG 32219-A | Timken 32219 | WAYTOP 32219",
+        price: "48,111,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ عقب مدل ۷۰ ده تن" },
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ توپ انگل ولوو" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ چرخ بزرگ دانگ‌فنگ" }
+        ]
+      },
+      {
+        id: "b-32310",
+        code: "32310",
+        baseCode: "32310",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER", "VOLVO", "BUS", "HOWO", "ISUZU"],
+        type: "رولبرینگ مخروطی تک ردیفه پربار (Tapered Roller)",
+        d: 50, D: 110, B: 42.25,
+        dynamicLoad: "172 kN",
+        staticLoad: "212 kN",
+        maxRpm: "5,300 rpm",
+        sealCage: "باز / قفسه فولادی سنگین",
+        equivalents: "SKF 32310 | FAG 32310-A | Timken 32310 | WAYTOP 32310",
+        price: "18,502,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ جلو کوچک مایلر / ده تن" },
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ چرخ جلو کوچک اکسور" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ چرخ جلو کوچک اتوبوس ۴۵۷" },
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ چرخ جلو کوچک هوو" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ کمر پینیون هیوندا مایتی" }
+        ]
+      },
+      {
+        id: "b-30314",
+        code: "30314 (7314E)",
+        baseCode: "30314",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER", "HOWO"],
+        type: "رولبرینگ مخروطی چرخ جلو و دیفرانسیل",
+        d: 70, D: 150, B: 38,
+        dynamicLoad: "229 kN",
+        staticLoad: "260 kN",
+        maxRpm: "4,300 rpm",
+        sealCage: "باز / قفسه فولادی تقویت‌شده",
+        equivalents: "SKF 30314 | FAG 30314-A | GOST 7314 | WAYTOP 30314",
+        price: "35,604,460 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ جلو بزرگ ده تن" },
+          { group: "هوو / دانگ‌فنگ / فاو", detail: "بلبرینگ دانگ‌فنگ و فاو (مدل 30314 YB2)" }
+        ]
+      },
+      {
+        id: "b-32024",
+        code: "32024",
+        baseCode: "32024",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER"],
+        type: "رولبرینگ مخروطی چرخ عقب سنگین",
+        d: 120, D: 180, B: 38,
+        dynamicLoad: "242 kN",
+        staticLoad: "390 kN",
+        maxRpm: "3,000 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32024 X | FAG 32024-X-XL | WAYTOP 32024",
+        price: "38,352,500 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ عقب مدل ۶۸ ده تن" }
+        ]
+      },
+      {
+        id: "b-32220",
+        code: "32220",
+        baseCode: "32220",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER"],
+        type: "رولبرینگ مخروطی چرخ عقب سنگین",
+        d: 100, D: 180, B: 49,
+        dynamicLoad: "358 kN",
+        staticLoad: "490 kN",
+        maxRpm: "3,200 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32220 | FAG 32220-A | WAYTOP 32220",
+        price: "53,360,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ عقب کوچک مدل ۶۸ ده تن" }
+        ]
+      },
+      {
+        id: "b-33220",
+        code: "33220",
+        baseCode: "33220",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER"],
+        type: "رولبرینگ مخروطی ظرفیت بالای چرخ عقب",
+        d: 100, D: 180, B: 63,
+        dynamicLoad: "440 kN",
+        staticLoad: "655 kN",
+        maxRpm: "3,000 rpm",
+        sealCage: "باز / قفسه فولادی فوق سنگین",
+        equivalents: "SKF 33220 | FAG 33220 | WAYTOP 33220",
+        price: "79,373,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ عقب ده تن" }
+        ]
+      },
+      {
+        id: "b-30220",
+        code: "30220",
+        baseCode: "30220",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER"],
+        type: "رولبرینگ مخروطی چرخ عقب",
+        d: 100, D: 180, B: 37,
+        dynamicLoad: "255 kN",
+        staticLoad: "335 kN",
+        maxRpm: "3,200 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 30220 | FAG 30220-A | WAYTOP 30220",
+        price: "45,356,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ عقب کوچک مایلر مدل ۷۴ ده تن" }
+        ]
+      },
+      {
+        id: "b-33022",
+        code: "33022 (29 ROLL)",
+        baseCode: "33022",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "MAYLER", "VOLVO"],
+        type: "رولبرینگ مخروطی چرخ عقب سنگین",
+        d: 110, D: 170, B: 47,
+        dynamicLoad: "281 kN",
+        staticLoad: "480 kN",
+        maxRpm: "3,200 rpm",
+        sealCage: "باز / ۲۹ غلتک تقویت‌شده",
+        equivalents: "SKF 33022 | FAG 33022 | WAYTOP 33022",
+        price: "46,690,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ عقب بزرگ مایلر / مدل ۷۴ ده تن" },
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ چرخ عقب بزرگ اکسور" }
+        ]
+      },
+      {
+        id: "b-534565",
+        code: "534565",
+        baseCode: "534565",
+        series: "TRUCK_SPECIAL",
+        tags: ["TRUCK_ALL", "MAYLER", "BUS"],
+        type: "رولبرینگ مخروطی چرخ جلو بزرگ مایلر و اتوبوس",
+        d: 75, D: 145, B: 46,
+        dynamicLoad: "260 kN",
+        staticLoad: "345 kN",
+        maxRpm: "3,600 rpm",
+        sealCage: "باز / اختصاصی مایلر و بنز ۴۵۷",
+        equivalents: "FAG 534565 | Mercedes OEM | WAYTOP 534565",
+        price: "38,019,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ چرخ جلو بزرگ مایلر" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ چرخ جلو بزرگ اتوبوس ۴۵۷" }
+        ]
+      },
+      {
+        id: "b-3151043032",
+        code: "3151043032",
+        baseCode: "3151043032",
+        series: "CLUTCH",
+        tags: ["TRUCK_ALL", "MAYLER"],
+        type: "بلبرینگ کلاچ کششی سنگین (Clutch Release Bearing)",
+        d: 65, D: 118, B: 68,
+        dynamicLoad: "78.0 kN",
+        staticLoad: "72.0 kN",
+        maxRpm: "4,500 rpm",
+        sealCage: "مجموعه کامل کلاچ کویتی با شاخک‌گیر",
+        equivalents: "SACHS 3151 043 032 | Mercedes OEM | WAYTOP 3151043032",
+        price: "59,029,500 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ کلاچ مایلر کویتی" }
+        ]
+      },
+      {
+        id: "b-3984",
+        code: "3984/3920",
+        baseCode: "3984",
+        series: "TRUCK_INCH",
+        tags: ["TRUCK_ALL", "KHAVAR", "MAYLER"],
+        type: "رولبرینگ مخروطی اینچی (Inch Tapered Roller)",
+        d: 66.675, D: 112.712, B: 30.162,
+        dynamicLoad: "138 kN",
+        staticLoad: "190 kN",
+        maxRpm: "4,500 rpm",
+        sealCage: "مخروطی اینچی (کد 3984/20)",
+        equivalents: "Timken 3984/3920 | SKF 3984/3920 | WAYTOP 3984/3920",
+        price: "15,834,000 ریال",
+        applications: [
+          { group: "خاور", detail: "بلبرینگ چرخ عقب بزرگ خاور ۶۰۸" },
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ سرکوزه‌های گیربکس بزرگ مایلر" }
+        ]
+      },
+      {
+        id: "b-32011",
+        code: "32011",
+        baseCode: "32011",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "KHAVAR", "NISSAN"],
+        type: "رولبرینگ مخروطی چرخ",
+        d: 55, D: 90, B: 23,
+        dynamicLoad: "80.9 kN",
+        staticLoad: "116 kN",
+        maxRpm: "5,300 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32011 X | FAG 32011-X | WAYTOP 32011",
+        price: "7,807,380 ریال",
+        applications: [
+          { group: "خاور", detail: "بلبرینگ چرخ جلو بزرگ خاور ۶۰۸" },
+          { group: "نیسان و مزدا", detail: "بلبرینگ چرخ عقب نیسان جدید" }
+        ]
+      },
+      {
+        id: "b-805051",
+        code: "805/051",
+        baseCode: "805051",
+        series: "TRUCK_HUB",
+        tags: ["TRUCK_ALL", "DAF"],
+        type: "توپی چرخ یکپارچه سنگین (Hub Unit Bearing)",
+        d: 85, D: 145, B: 96,
+        dynamicLoad: "410 kN",
+        staticLoad: "580 kN",
+        maxRpm: "2,800 rpm",
+        sealCage: "مجموعه توپی دو ردیفه مخروطی با کاسه‌نمد و گریس مادام‌العمر",
+        equivalents: "FAG 566074.H195 | DAF 1801592 | SKF VKBA 5424",
+        price: "137,025,000 ریال",
+        applications: [
+          { group: "داف (DAF)", detail: "بلبرینگ چرخ کشنده داف (معادل 1/801/592 و 566074H195)" }
+        ]
+      },
+      {
+        id: "b-3163000197",
+        code: "3163000197",
+        baseCode: "3163000197",
+        series: "CLUTCH",
+        tags: ["TRUCK_ALL", "DAF"],
+        type: "بلبرینگ کلاچ کششی داف (DAF Clutch Release)",
+        d: 68, D: 122, B: 72,
+        dynamicLoad: "82.0 kN",
+        staticLoad: "76.0 kN",
+        maxRpm: "4,200 rpm",
+        sealCage: "مجموعه کلاچ سنگین با قفل مرکزی",
+        equivalents: "SACHS 3163 000 197 | DAF OEM | WAYTOP 3163000197",
+        price: "53,505,000 ریال",
+        applications: [
+          { group: "داف (DAF)", detail: "بلبرینگ کلاچ کشنده داف" }
+        ]
+      },
+      {
+        id: "b-f800792",
+        code: "F-800792-IRON",
+        baseCode: "800792",
+        series: "TRUCK_HUB",
+        tags: ["TRUCK_ALL", "VOLVO"],
+        type: "مجموعه بلبرینگ توپی چرخ عقب ولوو FH",
+        d: 90, D: 158, B: 112,
+        dynamicLoad: "485 kN",
+        staticLoad: "690 kN",
+        maxRpm: "2,600 rpm",
+        sealCage: "قفسه فلزی سنگین (IRON) / یونیت کامل چرخ عقب",
+        equivalents: "FAG F-800792 | SKF VKBA 5314 | Volvo 20518637",
+        price: "146,160,000 ریال",
+        applications: [
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ چرخ عقب کشنده ولوو FH (در دو مدل قفسه IRON و TVP)" }
+        ]
+      },
+      {
+        id: "b-f581079",
+        code: "F-581079 TN",
+        baseCode: "581079",
+        series: "TRUCK_HUB",
+        tags: ["TRUCK_ALL", "VOLVO"],
+        type: "مجموعه بلبرینگ توپی چرخ جلو ولوو FH",
+        d: 85, D: 145, B: 102,
+        dynamicLoad: "425 kN",
+        staticLoad: "610 kN",
+        maxRpm: "2,800 rpm",
+        sealCage: "قفسه پلی‌آمید تقویت‌شده (TN) / یونیت کامل چرخ جلو",
+        equivalents: "FAG F-581079 | SKF VKBA 5422 | Volvo 20547526",
+        price: "146,160,000 ریال",
+        applications: [
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ چرخ جلو کشنده ولوو FH (در دو مدل قفسه TN و IRON)" }
+        ]
+      },
+      {
+        id: "b-30222",
+        code: "30222",
+        baseCode: "30222",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "HOWO"],
+        type: "رولبرینگ مخروطی چرخ عقب سنگین",
+        d: 110, D: 200, B: 41,
+        dynamicLoad: "319 kN",
+        staticLoad: "430 kN",
+        maxRpm: "3,000 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 30222 | FAG 30222-A | WAYTOP 30222",
+        price: "62,031,000 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ چرخ عقب کوچک هوو" }
+        ]
+      },
+      {
+        id: "b-32222",
+        code: "32222",
+        baseCode: "32222",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "HOWO"],
+        type: "رولبرینگ مخروطی چرخ عقب فوق سنگین",
+        d: 110, D: 200, B: 56,
+        dynamicLoad: "457 kN",
+        staticLoad: "640 kN",
+        maxRpm: "2,800 rpm",
+        sealCage: "باز / قفسه فولادی سنگین",
+        equivalents: "SKF 32222 | FAG 32222-A | WAYTOP 32222",
+        price: "73,503,400 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ چرخ عقب بزرگ هوو" }
+        ]
+      },
+      {
+        id: "b-32314",
+        code: "32314 (7614)",
+        baseCode: "32314",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "HOWO"],
+        type: "رولبرینگ مخروطی چرخ جلو بزرگ",
+        d: 70, D: 150, B: 54,
+        dynamicLoad: "319 kN",
+        staticLoad: "400 kN",
+        maxRpm: "4,000 rpm",
+        sealCage: "باز / قفسه فولادی سنگین",
+        equivalents: "SKF 32314 | FAG 32314-A | GOST 7614 | WAYTOP 32314",
+        price: "42,021,000 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ چرخ جلو بزرگ هوو و دانگ‌فنگ" }
+        ]
+      },
+      {
+        id: "b-32210",
+        code: "32210",
+        baseCode: "32210",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "ISUZU", "BUS"],
+        type: "رولبرینگ مخروطی چرخ",
+        d: 50, D: 90, B: 24.75,
+        dynamicLoad: "82.5 kN",
+        staticLoad: "106 kN",
+        maxRpm: "5,600 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32210 | FAG 32210-A | WAYTOP 32210",
+        price: "7,830,000 ریال",
+        applications: [
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ چرخ جلو بزرگ ایسوزو ۵ تن و ۶ تن" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ چرخ عقب کوچک و هوزینگ مینی‌بوس ۳۰۹" }
+        ]
+      },
+      {
+        id: "b-33209",
+        code: "33209",
+        baseCode: "33209",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "KAVIAN", "KHAVAR"],
+        type: "رولبرینگ مخروطی چرخ جلو",
+        d: 45, D: 85, B: 32,
+        dynamicLoad: "108 kN",
+        staticLoad: "143 kN",
+        maxRpm: "5,600 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 33209 | FAG 33209 | WAYTOP 33209",
+        price: "10,353,000 ریال",
+        applications: [
+          { group: "کاویان / الوند / بادسان", detail: "بلبرینگ چرخ جلو بزرگ کاویان و الوند ۸ تن و بادسان" },
+          { group: "خاور", detail: "بلبرینگ خاور جدید میدل‌باس" }
+        ]
+      },
+      {
+        id: "b-nup311em",
+        code: "NUP311EM",
+        baseCode: "NUP311",
+        series: "TRUCK_CYL",
+        tags: ["TRUCK_ALL", "MAYLER", "VOLVO"],
+        type: "رولبرینگ استوانه‌ای سنگین قفسه برنجی",
+        d: 55, D: 120, B: 29,
+        dynamicLoad: "156 kN",
+        staticLoad: "143 kN",
+        maxRpm: "5,600 rpm",
+        sealCage: "باز / قفسه برنجی ماشین‌کاری (EM) / رینگ تثبیت‌کننده محوری",
+        equivalents: "SKF NUP 311 ECM | FAG NUP311-E-XL-M1 | WAYTOP NUP311EM",
+        price: "38,019,000 ریال",
+        applications: [
+          { group: "مایلر و ده‌تن", detail: "بلبرینگ گیربکس کویتی مایلر ده تن" },
+          { group: "ولوو / اکسور / ماک", detail: "بلبرینگ شفت زیر ولوو" }
+        ]
+      },
+      {
+        id: "b-nu314nrb",
+        code: "NU314 NRB",
+        baseCode: "NU314",
+        series: "TRUCK_CYL",
+        tags: ["TRUCK_ALL", "HOWO"],
+        type: "رولبرینگ استوانه‌ای سنگین گیربکس",
+        d: 70, D: 150, B: 35,
+        dynamicLoad: "224 kN",
+        staticLoad: "212 kN",
+        maxRpm: "4,500 rpm",
+        sealCage: "باز / سری سنگین گیربکس (NRB)",
+        equivalents: "SKF NU 314 ECP | FAG NU314-E-XL-TVP2 | WAYTOP NU314 NRB",
+        price: "60,030,000 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ گیربکس کویتی هوو" }
+        ]
+      },
+      {
+        id: "b-31316",
+        code: "31316 (27316E)",
+        baseCode: "31316",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "HOWO"],
+        type: "رولبرینگ مخروطی پینیون و دیفرانسیل",
+        d: 80, D: 170, B: 42.5,
+        dynamicLoad: "315 kN",
+        staticLoad: "380 kN",
+        maxRpm: "3,600 rpm",
+        sealCage: "باز / قفسه فولادی تقویت‌شده",
+        equivalents: "SKF 31316 | FAG 31316-A | GOST 27316 | WAYTOP 31316",
+        price: "61,464,050 ریال",
+        applications: [
+          { group: "هوو / دانگ‌فنگ", detail: "بلبرینگ پینیون هوو و دانگ‌فنگ" }
+        ]
+      },
+      {
+        id: "b-32215",
+        code: "32215",
+        baseCode: "32215",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "BUS"],
+        type: "رولبرینگ مخروطی چرخ عقب اتوبوس",
+        d: 75, D: 130, B: 33.25,
+        dynamicLoad: "183 kN",
+        staticLoad: "228 kN",
+        maxRpm: "4,500 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32215 | FAG 32215-A | WAYTOP 32215",
+        price: "24,012,000 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ چرخ عقب اتوبوس ۳۰۲" }
+        ]
+      },
+      {
+        id: "b-32217",
+        code: "32217",
+        baseCode: "32217",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "BUS"],
+        type: "رولبرینگ مخروطی چرخ عقب سنگین",
+        d: 85, D: 150, B: 38.5,
+        dynamicLoad: "238 kN",
+        staticLoad: "305 kN",
+        maxRpm: "3,800 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32217 | FAG 32217-A | WAYTOP 32217",
+        price: "27,347,000 ریال",
+        applications: [
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ چرخ عقب کوچک اتوبوس ۴۵۷" }
+        ]
+      },
+      {
+        id: "b-32211",
+        code: "32211",
+        baseCode: "32211",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "NISSAN", "HOWO"],
+        type: "رولبرینگ مخروطی چرخ عقب",
+        d: 55, D: 100, B: 26.75,
+        dynamicLoad: "106 kN",
+        staticLoad: "137 kN",
+        maxRpm: "5,000 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 32211 | FAG 32211-A | WAYTOP 32211",
+        price: "10,150,000 ریال",
+        applications: [
+          { group: "نیسان و مزدا", detail: "رولبرینگ بزرگ چرخ عقب نیسان قدیم" },
+          { group: "هوو / دانگ‌فنگ / فوتون", detail: "بلبرینگ چرخ عقب کوچک فوتون (32211/7511)" }
+        ]
+      },
+      {
+        id: "b-30207",
+        code: "30207",
+        baseCode: "30207",
+        series: "TRUCK_TAPER",
+        tags: ["TRUCK_ALL", "KHAVAR", "BUS", "KAVIAN", "ISUZU", "NISSAN"],
+        type: "رولبرینگ مخروطی چرخ و گیربکس",
+        d: 35, D: 72, B: 18.25,
+        dynamicLoad: "55.6 kN",
+        staticLoad: "65.5 kN",
+        maxRpm: "6,700 rpm",
+        sealCage: "باز / قفسه فولادی",
+        equivalents: "SKF 30207 | FAG 30207-A | WAYTOP 30207",
+        price: "4,657,400 ریال",
+        applications: [
+          { group: "خاور", detail: "بلبرینگ شافت زیر آلومینیومی خاور جدید میدل‌باس" },
+          { group: "اتوبوس و مینی‌بوس", detail: "بلبرینگ چرخ جلو کوچک مینی‌بوس هیوندا کروز" },
+          { group: "کاویان / الوند / بادسان", detail: "بلبرینگ دنده ریز کمر شافت زیر بادسان" },
+          { group: "ایسوزو / هیوندا", detail: "بلبرینگ دنده ریز ایسوزو ۶ تن" },
+          { group: "نیسان و مزدا", detail: "رولبرینگ بزرگ چرخ جلو نیسان قدیم" }
+        ]
+      }
+    ];
+
+    // وضعیت برنامه
+    let bearingsDB = [...INITIAL_BEARINGS];
+    let currentFilter = "ALL";
+    let currentQuery = "";
+    let selectedBearing = null;
+
+    // المان‌های DOM
+    const omniboxInput = document.getElementById("omniboxInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const suffixDecoderBox = document.getElementById("suffixDecoderBox");
+    const suffixChipsContainer = document.getElementById("suffixChipsContainer");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const resultsCountBadge = document.getElementById("resultsCountBadge");
+    const activeQueryLabel = document.getElementById("activeQueryLabel");
+    const emptyState = document.getElementById("emptyState");
+
+    // نرمال‌سازی متن فارسی و کدهای انگلیسی برای جستجوی منعطف و بدون حساسیت به خط تیره یا ی/ک
+    function normalizeText(str) {
+      if (!str) return "";
+      return str
+        .toString()
+        .toLowerCase()
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/[\u200c\s\-_\/()]/g, "");
+    }
+
+    // موتور رمزگشایی پسوندها از روی متن جستجو یا کد بلبرینگ
+    function decodeSuffixesFromText(text) {
+      if (!text || text.trim().length < 2) return [];
+      const upper = text.toUpperCase();
+      const found = [];
+
+      SUFFIX_DICTIONARY.forEach(item => {
+        // بررسی دقیق‌تر برای پسوندهای تک‌حرفی مثل K یا N تا با اعداد اشتباه نشوند
+        if (item.token.length === 1) {
+          const regex = new RegExp(`(^|[\\s\\-\\/0-9])${item.token}([\\s\\-\\/]|$)`);
+          if (regex.test(upper)) {
+            found.push(item);
+          }
+        } else {
+          if (upper.includes(item.token)) {
+            found.push(item);
+          }
+        }
+      });
+
+      return found;
+    }
+
+    // نمایش یا مخفی کردن بنر رمزگشایی زنده پسوندها زیر نوار جستجو
+    function updateLiveSuffixDecoder(query) {
+      const matches = decodeSuffixesFromText(query);
+      if (matches.length === 0) {
+        suffixDecoderBox.classList.add("hidden");
+        suffixChipsContainer.innerHTML = "";
+        return;
+      }
+
+      suffixDecoderBox.classList.remove("hidden");
+      suffixChipsContainer.innerHTML = matches
+        .map(m => `
+          <div class="inline-flex flex-col sm:flex-row sm:items-center gap-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-xs shadow-xs">
+            <span class="font-mono font-black text-blue-700 dark:text-blue-400 px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950">${m.token}</span>
+            <span class="font-bold text-slate-800 dark:text-slate-100">${m.title}:</span>
+            <span class="text-slate-600 dark:text-slate-400">${m.desc}</span>
+          </div>
+        `)
+        .join("");
+    }
+
+    // فیلتر و جستجوی هوشمند دوطرفه (کد، ابعاد، مصرف)
+    function filterBearings() {
+      const rawQuery = currentQuery.trim();
+      const normQuery = normalizeText(rawQuery);
+      const queryWords = rawQuery
+        .toLowerCase()
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .split(/\s+/)
+        .filter(Boolean);
+
+      // تشخیص جستجوی ابعادی مثل 20x47x14 یا d=95
+      const dimTripleMatch = rawQuery.replace(/\s/g, "").match(/^(\d+(?:\.\d+)?)[xX×\*](\d+(?:\.\d+)?)[xX×\*](\d+(?:\.\d+)?)$/);
+      const dimSingleMatch = rawQuery.replace(/\s/g, "").match(/^d=(\d+(?:\.\d+)?)$/i);
+
+      const filtered = bearingsDB.filter(item => {
+        // ۱. بررسی فیلتر دسته‌بندی
+        if (currentFilter !== "ALL") {
+          if (!item.tags.includes(currentFilter)) return false;
+        }
+
+        // ۲. اگر متن جستجو خالی است، همه موارد فیلتر شده را برگردان
+        if (!rawQuery) return true;
+
+        // ۳. بررسی جستجوی ابعادی دقیق
+        if (dimTripleMatch) {
+          const [, qd, qD, qB] = dimTripleMatch;
+          return (
+            Number(item.d) === Number(qd) &&
+            Number(item.D) === Number(qD) &&
+            Number(item.B) === Number(qB)
+          );
+        }
+        if (dimSingleMatch) {
+          const [, qd] = dimSingleMatch;
+          return Number(item.d) === Number(qd);
+        }
+
+        // ۴. تطبیق بدون فاصله و خط‌تیره روی کد، کد پایه و معادل‌ها
+        const normCode = normalizeText(item.code);
+        const normBase = normalizeText(item.baseCode);
+        const normEq = normalizeText(item.equivalents);
+        const dimString = `${item.d}x${item.D}x${item.B}`;
+
+        if (
+          normCode.includes(normQuery) ||
+          normBase.includes(normQuery) ||
+          normEq.includes(normQuery) ||
+          dimString.includes(normQuery)
+        ) {
+          return true;
+        }
+
+        // ۵. جستجوی چندکلمه‌ای هوشمند روی موارد مصرفی، نوع بلبرینگ و توضیحات
+        const fullSearchableText = [
+          item.code,
+          item.baseCode,
+          item.type,
+          item.equivalents,
+          item.sealCage,
+          ...item.applications.map(a => `${a.group} ${a.detail}`)
+        ]
+          .join(" ")
+          .toLowerCase()
+          .replace(/ي/g, "ی")
+          .replace(/ك/g, "ک");
+
+        return queryWords.every(word => fullSearchableText.includes(word));
+      });
+
+      renderResults(filtered);
+    }
+
+    // رندر کارت‌های بلبرینگ در صفحه
+    function renderResults(list) {
+      resultsCountBadge.textContent = list.length;
+      activeQueryLabel.textContent = currentQuery ? `برای عبارت «${currentQuery}»` : "";
+
+      if (list.length === 0) {
+        resultsGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      resultsGrid.innerHTML = list
+        .map(item => {
+          const isTruck = item.tags.includes("TRUCK_ALL");
+          const isIndustrial = item.tags.includes("INDUSTRIAL");
+
+          // نمایش حداکثر ۲ مورد مصرفی کلیدی روی کارت و شمارش بقیه
+          const visibleApps = item.applications.slice(0, 2);
+          const extraAppsCount = item.applications.length - visibleApps.length;
+
+          return `
+            <article
+              data-id="${item.id}"
+              class="bearing-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 p-4 sm:p-5 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+            >
+              <div>
+                <!-- ردیف بالای کارت: بج‌های دسته‌بندی و ابعاد -->
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${
+                      isIndustrial
+                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">صنعتی</span>`
+                        : ""
+                    }
+                    ${
+                      isTruck
+                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">ماشین سنگین</span>`
+                        : ""
+                    }
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ltr-num">
+                    ${item.d} × ${item.D} × ${item.B} mm
+                  </span>
+                </div>
+
+                <!-- کد بلبرینگ و نوع -->
+                <h3 class="text-lg font-black font-mono text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition ltr-num text-right">
+                  ${item.code}
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-3.5">
+                  ${item.type}
+                </p>
+
+                <!-- باکس موارد مصرفی -->
+                <div class="space-y-1.5 bg-slate-50 dark:bg-slate-950/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800/80 mb-3.5">
+                  <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span>موارد مصرفی ثبت‌شده:</span>
+                  </div>
+                  ${visibleApps
+                    .map(
+                      app => `
+                      <div class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                        <span class="font-bold text-slate-900 dark:text-white">${app.group}:</span>
+                        <span>${app.detail}</span>
+                      </div>
+                    `
+                    )
+                    .join("")}
+                  ${
+                    extraAppsCount > 0
+                      ? `<div class="text-[11px] font-bold text-blue-600 dark:text-blue-400 pt-0.5">+ ${extraAppsCount} مورد مصرفی دیگر (کلیک کنید)</div>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <!-- فوتر کارت: قیمت و دکمه مشاهده جزئیات -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10px] text-slate-400">قیمت لیست فروش</span>
+                  <span class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400">${item.price}</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 group-hover:bg-blue-600 group-hover:text-white text-xs font-bold transition">
+                  <span>مشخصات فنی</span>
+                  <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // اتصال رویداد کلیک کارت‌ها
+      document.querySelectorAll(".bearing-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-id");
+          const found = bearingsDB.find(b => b.id === id);
+          if (found) openDetailModal(found);
+        });
+      });
+    }
+
+    // رسم پویای نقشه مقطع فنی SVG بر اساس ابعاد واقعی بلبرینگ
+    function renderBearingSvgSchematic(item) {
+      const container = document.getElementById("svgSchematicContainer");
+      const d = Number(item.d) || 30;
+      const D = Number(item.D) || 70;
+      const B = Number(item.B) || 20;
+
+      // محاسبه تناسب هندسی برای نمایش زیبا در باکس SVG
+      const ratio = Math.min(Math.max(B / D, 0.22), 0.72);
+      const boxW = Math.round(90 + ratio * 110);
+      const boxH = 116;
+      const startX = Math.round((260 - boxW) / 2);
+      const startY = 32;
+      const ringThick = Math.round(boxH * 0.24);
+      const isTaper = item.series.includes("TAPER") || item.series.includes("INCH");
+
+      container.innerHTML = `
+        <svg viewBox="0 0 260 180" class="w-full h-full max-w-[280px]">
+          <defs>
+            <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#475569" stop-opacity="0.55" />
+            </linearGradient>
+          </defs>
+
+          <!-- خط محور مرکزی (Centerline) -->
+          <line x1="15" y1="${startY + boxH + 14}" x2="245" y2="${startY + boxH + 14}" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="6 3" />
+          <text x="20" y="${startY + boxH + 10}" fill="#ef4444" font-size="9" font-family="monospace">CL</text>
+
+          <!-- رینگ بیرونی (Outer Ring) -->
+          <rect x="${startX}" y="${startY}" width="${boxW}" height="${ringThick}" rx="3" fill="url(#steelGrad)" stroke="#3b82f6" stroke-width="1.8" />
+
+          <!-- رینگ داخلی (Inner Ring) -->
+          <rect x="${startX}" y="${startY + boxH - ringThick}" width="${boxW}" height="${ringThick}" rx="3" fill="url(#steelGrad)" stroke="#3b82f6" stroke-width="1.8" />
+
+          <!-- ساچمه یا غلتک میانی -->
+          ${
+            isTaper
+              ? `<polygon points="${startX + 14},${startY + ringThick + 5} ${startX + boxW - 14},${startY + ringThick + 12} ${startX + boxW - 14},${startY + boxH - ringThick - 5} ${startX + 14},${startY + boxH - ringThick - 12}" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="1.8" />`
+              : `<circle cx="${startX + boxW / 2}" cy="${startY + boxH / 2}" r="${Math.min(boxW, boxH - ringThick * 2) * 0.36}" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="1.8" />`
+          }
+
+          <!-- خط اندازه عرض B -->
+          <line x1="${startX}" y1="${startY - 12}" x2="${startX + boxW}" y2="${startY - 12}" stroke="#10b981" stroke-width="1.5" />
+          <line x1="${startX}" y1="${startY - 17}" x2="${startX}" y2="${startY - 4}" stroke="#10b981" stroke-width="1.2" />
+          <line x1="${startX + boxW}" y1="${startY - 17}" x2="${startX + boxW}" y2="${startY - 4}" stroke="#10b981" stroke-width="1.2" />
+          <text x="${startX + boxW / 2}" y="${startY - 16}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="bold" font-family="monospace">B = ${B} mm</text>
+
+          <!-- خط اندازه قطر داخلی d -->
+          <line x1="${startX - 14}" y1="${startY + boxH - ringThick}" x2="${startX - 14}" y2="${startY + boxH + 14}" stroke="#2563eb" stroke-width="1.5" />
+          <text x="${startX - 18}" y="${startY + boxH + 4}" text-anchor="end" fill="#2563eb" font-size="10" font-weight="bold" font-family="monospace">d=${d}</text>
+
+          <!-- خط اندازه قطر خارجی D -->
+          <line x1="${startX + boxW + 14}" y1="${startY}" x2="${startX + boxW + 14}" y2="${startY + boxH + 14}" stroke="#6366f1" stroke-width="1.5" />
+          <text x="${startX + boxW + 18}" y="${startY + boxH / 2}" text-anchor="start" fill="#6366f1" font-size="10" font-weight="bold" font-family="monospace">D=${D}</text>
+        </svg>
+      `;
+    }
+
+    // باز کردن مودال جزئیات فنی و فروش
+    function openDetailModal(item) {
+      selectedBearing = item;
+      document.getElementById("modalSeriesBadge").textContent = item.tags.includes("TRUCK_ALL")
+        ? "قطعه مصرفی ماشین سنگین / صنعتی"
+        : `سری صنعتی ${item.series}`;
+      document.getElementById("modalTypeLabel").textContent = item.type;
+      document.getElementById("modalCodeTitle").textContent = item.code;
+
+      // ابعاد
+      document.getElementById("dimDInner").textContent = `${item.d} mm`;
+      document.getElementById("dimDOuter").textContent = `${item.D} mm`;
+      document.getElementById("dimWidth").textContent = `${item.B} mm`;
+
+      // مشخصات جدول
+      document.getElementById("specDimsFull").textContent = `${item.d} × ${item.D} × ${item.B} mm`;
+      document.getElementById("specDynamicLoad").textContent = item.dynamicLoad;
+      document.getElementById("specStaticLoad").textContent = item.staticLoad;
+      document.getElementById("specMaxRpm").textContent = item.maxRpm;
+      document.getElementById("specSealCage").textContent = item.sealCage;
+      document.getElementById("specEquivalents").textContent = item.equivalents;
+
+      // رسم SVG
+      renderBearingSvgSchematic(item);
+
+      // تحلیل پسوندهای این کد
+      const itemSuffixes = decodeSuffixesFromText(item.code);
+      const suffixSection = document.getElementById("modalSuffixSection");
+      const suffixList = document.getElementById("modalSuffixList");
+      if (itemSuffixes.length > 0) {
+        suffixSection.classList.remove("hidden");
+        suffixList.innerHTML = itemSuffixes
+          .map(
+            s => `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800 text-xs">
+              <span class="font-mono font-black text-blue-600 dark:text-blue-400">${s.token}:</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">${s.title}</span>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${s.desc}</p>
+            </div>
+          `
+          )
+          .join("");
+      } else {
+        suffixSection.classList.add("hidden");
+      }
+
+      // لیست کامل موارد مصرفی
+      const appsContainer = document.getElementById("modalApplicationsList");
+      appsContainer.innerHTML = item.applications
+        .map(
+          app => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-slate-800 text-xs sm:text-sm">
+            <span class="font-extrabold text-amber-800 dark:text-amber-300">${app.group}</span>
+            <span class="font-medium text-slate-800 dark:text-slate-100">${app.detail}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      // قیمت
+      document.getElementById("modalPriceValue").textContent = item.price;
+
+      // نمایش مودال
+      document.getElementById("detailModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // نمایش اعلان Toast
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3000);
+    }
+
+    // کپی مشخصات شکیل برای ارسال در واتساپ/تلگرام مشتری
+    function copyQuoteToClipboard() {
+      if (!selectedBearing) return;
+      const appsText = selectedBearing.applications
+        .map(a => `• ${a.group}: ${a.detail}`)
+        .join("\n");
+
+      const textToCopy = [
+        `⚙️ *مشخصات فنی و استعلام قیمت بلبرینگ*`,
+        `🔹 *کد کالا:* ${selectedBearing.code}`,
+        `📐 *ابعاد دقیق:* ${selectedBearing.d} × ${selectedBearing.D} × ${selectedBearing.B} میلی‌متر`,
+        `🏷 *نوع:* ${selectedBearing.type}`,
+        `🔄 *معادل مرجع:* ${selectedBearing.equivalents}`,
+        ``,
+        `🚛 *موارد مصرفی:*`,
+        appsText,
+        ``,
+        `💰 *قیمت فروش:* ${selectedBearing.price}`,
+        `✅ *ضمانت:* دارای ۱ سال گارانتی معتبر WAYTOP / HRB`,
+        `📞 *دفتر فروش تهران:* 021-33930116`
+      ].join("\n");
+
+      // استفاده از روش استاندارد سازگار با iFrame
+      const textarea = document.createElement("textarea");
+      textarea.value = textToCopy;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("پیش‌فاکتور و مشخصات فنی در کلیپ‌بورد کپی شد!");
+      } catch (err) {
+        showToast("خطا در کپی متن");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // محاسبه قطر داخلی ISO از روی دو رقم آخر کد استاندارد
+    function calculateIsoBore(codeStr) {
+      const clean = codeStr.replace(/[^0-9]/g, "");
+      if (clean.length < 4) return "کد استاندارد حداقل ۴ رقم دارد (مثل 6204)";
+      const lastTwo = parseInt(clean.slice(-2), 10);
+      if (lastTwo === 0) return "قطر داخلی (d): 10 میلی‌متر";
+      if (lastTwo === 1) return "قطر داخلی (d): 12 میلی‌متر";
+      if (lastTwo === 2) return "قطر داخلی (d): 15 میلی‌متر";
+      if (lastTwo === 3) return "قطر داخلی (d): 17 میلی‌متر";
+      if (lastTwo >= 4 && lastTwo <= 96) {
+        return `قطر داخلی (d): ${lastTwo * 5} میلی‌متر`;
+      }
+      return "کد خاص / غیراستاندارد ISO";
+    }
+
+    // رویدادهای اصلی پس از بارگذاری صفحه
+    document.addEventListener("DOMContentLoaded", () => {
+      // تغییر تم روشن و تاریک
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      themeToggleBtn.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+
+      // ورودی جستجوی هوشمند
+      omniboxInput.addEventListener("input", e => {
+        currentQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !currentQuery);
+        updateLiveSuffixDecoder(currentQuery);
+        filterBearings();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        omniboxInput.value = "";
+        currentQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        updateLiveSuffixDecoder("");
+        filterBearings();
+        omniboxInput.focus();
+      });
+
+      // تگ‌های پیشنهاد جستجوی سریع
+      document.querySelectorAll(".quick-tag").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-quick");
+          omniboxInput.value = val;
+          currentQuery = val;
+          clearSearchBtn.classList.remove("hidden");
+          updateLiveSuffixDecoder(val);
+          filterBearings();
+        });
+      });
+
+      // دکمه‌های فیلتر دسته‌بندی
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => {
+            b.classList.remove("bg-blue-600", "text-white", "shadow-sm");
+            b.classList.add("bg-white", "dark:bg-slate-800", "text-slate-700", "dark:text-slate-300");
+          });
+          btn.classList.remove("bg-white", "dark:bg-slate-800", "text-slate-700", "dark:text-slate-300");
+          btn.classList.add("bg-blue-600", "text-white", "shadow-sm");
+
+          currentFilter = btn.getAttribute("data-filter");
+          filterBearings();
+        });
+      });
+
+      // بازنشانی همه فیلترها
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        omniboxInput.value = "";
+        currentQuery = "";
+        currentFilter = "ALL";
+        clearSearchBtn.classList.add("hidden");
+        updateLiveSuffixDecoder("");
+        document.querySelector('[data-filter="ALL"]').click();
+      });
+
+      // کنترل مودال جزئیات
+      document.getElementById("closeDetailModalBtn").addEventListener("click", closeDetailModal);
+      document.getElementById("detailModal").addEventListener("click", e => {
+        if (e.target.id === "detailModal") closeDetailModal();
+      });
+      document.getElementById("copyQuoteBtn").addEventListener("click", copyQuoteToClipboard);
+
+      // کنترل مودال ابزار و افزودن آیتم جدید
+      const addToolModal = document.getElementById("addToolModal");
+      document.getElementById("openAddModalBtn").addEventListener("click", () => {
+        addToolModal.classList.remove("hidden");
+      });
+      document.getElementById("closeAddModalBtn").addEventListener("click", () => {
+        addToolModal.classList.add("hidden");
+      });
+      addToolModal.addEventListener("click", e => {
+        if (e.target.id === "addToolModal") addToolModal.classList.add("hidden");
+      });
+
+      // محاسبه‌گر شفت ISO
+      document.getElementById("boreCalcInput").addEventListener("input", e => {
+        document.getElementById("boreCalcResult").textContent = calculateIsoBore(e.target.value);
+      });
+
+      // ثبت آیتم جدید در لیست زنده
+      document.getElementById("addBearingForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const code = document.getElementById("newCode").value.trim();
+        const cat = document.getElementById("newCategory").value;
+        const dIn = parseFloat(document.getElementById("newDInner").value);
+        const dOut = parseFloat(document.getElementById("newDOuter").value);
+        const width = parseFloat(document.getElementById("newWidth").value);
+        const type = document.getElementById("newType").value.trim();
+        const price = document.getElementById("newPrice").value.trim() || "استعلام قیمت";
+        const appDetail = document.getElementById("newApplication").value.trim();
+
+        const isIndustrial = ["6000", "22000", "7000", "HOUSING"].includes(cat);
+        const tags = isIndustrial ? ["INDUSTRIAL", cat] : ["TRUCK_ALL", cat];
+
+        const newItem = {
+          id: "custom-" + Date.now(),
+          code,
+          baseCode: code.split(/[\s\-]/)[0],
+          series: cat,
+          tags,
+          type,
+          d: dIn,
+          D: dOut,
+          B: width,
+          dynamicLoad: "استاندارد ISO",
+          staticLoad: "استاندارد ISO",
+          maxRpm: "طبق کاتالوگ مرجع",
+          sealCage: "طبق کد فنی واردشده",
+          equivalents: `WAYTOP / HRB ${code}`,
+          price,
+          applications: [{ group: isIndustrial ? "صنعتی" : "ماشین سنگین", detail: appDetail }]
+        };
+
+        bearingsDB.unshift(newItem);
+        e.target.reset();
+        addToolModal.classList.add("hidden");
+        filterBearings();
+        showToast(`آیتم ${code} با موفقیت به لیست اضافه شد!`);
+      });
+
+      // رندر اولیه
+      filterBearings();
+    });
+  </script>
+</body>
+</html>
